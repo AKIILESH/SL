@@ -35,13 +35,17 @@ li:first-child{border-top:0}
 .d{color:var(--mute);font-size:14.5px}
 .outfit{background:var(--sunbg);border-radius:12px;padding:10px 14px;margin:12px 0 8px}
 .outfit-title{font:700 13px "Bricolage Grotesque",sans-serif;color:var(--sun);text-transform:uppercase;letter-spacing:.04em;margin-bottom:6px}
-.outfit-row{display:grid;grid-template-columns:110px 1fr;gap:10px;padding:5px 0;border-top:1px solid color-mix(in srgb,var(--sun) 20%,transparent);font-size:14px}
+.outfit-row{display:grid;grid-template-columns:125px 1fr;gap:10px;padding:8px 0;border-top:1px solid color-mix(in srgb,var(--sun) 20%,transparent);align-items:center}
 .outfit-row:first-of-type{border-top:0}
-.outfit-row b{color:var(--sun);font-weight:600;font-size:13px}
+.outfit-row>b{color:var(--sun);font-weight:600;font-size:13px}
+.garments{display:flex;flex-wrap:wrap;gap:6px;align-items:center}
+.garment{display:flex;flex-direction:column;align-items:center;gap:3px;min-width:60px;padding:6px 7px 5px;border-radius:10px;background:var(--card);border:1px solid var(--line);text-align:center}
+.garment svg{width:32px;height:32px;display:block}
+.garment span{font:600 10.5px/1.15 Figtree,sans-serif;color:var(--ink)}
 .when-day{padding:14px 0;border-top:1px solid var(--line)}
 .when-day:first-of-type{border-top:0}
 .when-day h3{font:700 17px "Bricolage Grotesque",sans-serif;margin:0 0 8px;color:var(--accent)}
-.when-row{display:grid;grid-template-columns:130px 1fr;gap:12px;padding:6px 0;font-size:14.5px;align-items:baseline}
+.when-row{display:grid;grid-template-columns:135px 1fr;gap:12px;padding:8px 0;align-items:center}
 .when-slot{font-weight:600;color:var(--ink);font-size:13.5px}
 .pack-head{display:flex;justify-content:space-between;align-items:center;gap:12px;padding-bottom:10px;border-bottom:1px solid var(--line)}
 .pack-head h2{font:700 20px/1.2 "Bricolage Grotesque",Georgia,serif;margin:0}
@@ -67,9 +71,9 @@ li:first-child{border-top:0}
 <script>
 var D=[
 {d:"Wed 30 Dec",s:"30 Dec",w:"Colombo to Ahangama to Madiha",t:"Arrive and settle in",tag:"",o:[
-["07:15 Flight & Van","Black chinos (Owned) + Oatmeal/White tee + Sand linen overshirt (AC) + White sneakers. Pack Navy/Teal swim trunks + slides in daypack."],
-["17:15 Kai Ahangama","Navy or Terracotta swim trunks + open Oatmeal tee + Black/Tan slides."],
-["19:30 Doctor's House","Sand chino shorts + Navy/Ecru patterned camp-collar shirt + Black/Tan slides."]
+["07:15 Flight & Van",["oatTee","sandOver","blackChinos","whiteSneakers"]],
+["17:15 Kai Ahangama",["oatTee","navyTrunks","blackSlides"]],
+["19:30 Doctor's House",["navyCamp","sandShorts","blackSlides"]]
 ],i:[
 ["07:15","Be at Chennai airport","International check-in."],
 ["10:15","Flight to Colombo","Flight departure."],
@@ -82,9 +86,9 @@ var D=[
 ["19:30","Head to The Doctor's House","A short tuk-tuk ride."],
 ["20:00","Dinner and party at The Doctor's House","Wood-fired pizza dinner, then DJs and music (6 pm to midnight on Wednesdays, and Dec 30 is a Wednesday)."]]},
 {d:"Thu 31 Dec",s:"31 Dec",w:"Madiha to Ahangama (placeholder)",t:"New Year’s Eve",tag:"NYE",o:[
-["10:30 Kai & Coco Kitchen","Terracotta/Teal boardshorts + Oatmeal tee + Black/Tan slides."],
-["15:30 Ember & Ice Sauna","Swim trunks + microfiber towel (bring a dry spare pair of trunks/underwear)."],
-["19:30 NYE Dinner & Party","White cotton pants (Owned) + Sage Green (or Navy botanical) camp-collar linen shirt + clean White sneakers or Cognac brown leather sandals."]
+["10:30 Kai & Coco Kitchen",["oatTee","terraTrunks","blackSlides"]],
+["15:30 Ember & Ice Sauna",["navyTrunks","towel","blackSlides"]],
+["19:30 NYE Dinner & Party",["sageCamp","whitePants","whiteSneakers"]]
 ],i:[
 ["10:30","Kai Beach Club & Pool","Pool, daybeds, and oceanfront vibes in Ahangama."],
 ["13:30","Lunch at Coco Kitchen","Fresh seafood, curries, and coastal dining in Ahangama."],
@@ -92,8 +96,8 @@ var D=[
 ["19:30","NYE dinner","Ceylon Sliders in Ahangama, or the Closenberg gala dinner in Galle if tickets exist."],
 ["23:30","Countdown and party","Ahangama or Closenberg in Galle. Confirm tickets first and pre-book a driver back."]]},
 {d:"Fri 1 Jan",s:"1 Jan",w:"Ahangama to Hiriketiya",t:"Recover, then move east",tag:"",o:[
-["13:00 Smoke & Bitters","Sand/Khaki chino shorts + Sage Green or Ecru linen shirt + Black/Tan slides + sunglasses."],
-["21:30 Secret Jungle Party","Olive Green chino shorts + Black breathable tee/tank + closed White sneakers + mosquito repellent."]
+["13:00 Smoke & Bitters",["sageCamp","sandShorts","brownSandals"]],
+["21:30 Secret Jungle Party",["blackTee","oliveShorts","whiteSneakers","spray"]]
 ],i:[
 ["12:00","Check out from Dreamscape Villa","Pack up and head towards Hiriketiya."],
 ["13:00","Brunch at Smoke & Bitters","Pehembiya Beach (Dickwella / Hiriketiya). Asia’s 50 Best Bars cocktail bar and smokehouse. Pre-book a table for six."],
@@ -102,9 +106,9 @@ var D=[
 ["19:30","Dinner","Book a table for six."],
 ["21:30","Secret Jungle Party","Famous Friday night party in the jungle near Hiriketiya with live DJs and dancing till late."]]},
 {d:"Sat 2 Jan",s:"2 Jan",w:"Hiriketiya",t:"Surf, temple and a night out",tag:"",o:[
-["07:00 Turtle Point","Navy/Black swim trunks + Black/Navy UV surf rash guard (UPF 50+) + slides."],
-["10:00 La Playa & Cocosa","Dry Terracotta/Teal trunks or Olive shorts + Oatmeal tee + Sand cap + slides."],
-["19:30 Dots Bay House","Sand or Olive chino shorts + Navy/Ecru patterned camp-collar shirt + Black/Tan slides."]
+["07:00 Turtle Point",["rash","navyTrunks","blackSlides"]],
+["10:00 La Playa & Cocosa",["oatTee","terraTrunks","cap","blackSlides"]],
+["19:30 Dots Bay House",["navyCamp","oliveShorts","blackSlides"]]
 ],i:[
 ["07:00","Snorkelling at Turtle Point","Swim with sea turtles in the calm morning waters."],
 ["10:00","Chill at La Playa Hiriketiya","Beachfront daybeds, pool, and afternoon drinks by the bay."],
@@ -113,9 +117,9 @@ var D=[
 ["19:30","Dinner at Dots Bay House","On Hiriketiya beach. Book a table for six."],
 ["21:30","Saturday night party at Dots Bay House","Live music, DJ, and beach party. The biggest night of the week in Hiriketiya."]]},
 {d:"Sun 3 Jan",s:"3 Jan",w:"Hiriketiya",t:"Last full night",tag:"",o:[
-["07:00 Morning Surf","Quick-dry boardshorts + Black/Navy UV surf rash guard + anti-chafe balm."],
-["10:00 The Ruins & Sunset","Dry swim shorts + White/Olive tee + open Sand/Chambray linen overshirt + slides."],
-["19:30 Dinner & Hostel Games","Olive or Sand shorts + clean breathable tee + Black/Tan slides."]
+["07:00 Morning Surf",["rash","terraTrunks","towel"]],
+["10:00 The Ruins & Sunset",["whiteTee","sandOver","sandShorts","blackSlides"]],
+["19:30 Dinner & Games",["oliveTee","sandShorts","blackSlides"]]
 ],i:[
 ["07:00","Morning surf at the bay","Early morning session at Hiriketiya bay."],
 ["10:00","Chill & lunch at The Ruins","Waterfront loungers, ocean breeze, and coastal lunch right by the bay."],
@@ -123,9 +127,9 @@ var D=[
 ["19:30","Dinner","Book a table for six."],
 ["21:30","Hostel games","Social games and drinks at Chill Vibes Hostel before tomorrow's drive."]]},
 {d:"Mon 4 Jan",s:"4 Jan",w:"Hiriketiya to Colombo",t:"Last night: Colombo casino",tag:"",o:[
-["07:00 Final Morning Surf","Quick-dry boardshorts + Black/Navy UV surf rash guard."],
-["11:30 Galle Fort Lunch","Sand/Olive shorts + White or Oatmeal tee + slides/sneakers + cap & sunglasses."],
-["19:00 Colombo & Casino (Strict)","Black chinos (Owned) or clean White cotton pants + Crisp Sky-Blue, White, or Sage collared shirt/polo + closed-toe White sneakers or Tan loafers + Sand overshirt for AC. No shorts, flip-flops, or caps; bring original passport."]
+["07:00 Final Morning Surf",["rash","navyTrunks","towel"]],
+["11:30 Galle Fort Lunch",["whiteTee","oliveShorts","whiteSneakers","cap"]],
+["19:00 Colombo & Casino",["skyPolo","sandOver","blackChinos","whiteSneakers","passport"]]
 ],i:[
 ["07:00","Morning surf at the bay","Final surf session at Hiriketiya before heading to Colombo."],
 ["09:30","Breakfast and coffee","Slow morning by the bay before packing."],
@@ -137,7 +141,7 @@ var D=[
 ["21:00","Casino night","Bring passports (21+). Smart casual: no flip-flops or beachwear. Aim to leave by 00:30."],
 ["00:30","Back to the hotel","Pack before you go out. Alarm for 03:45."]]},
 {d:"Tue 5 Jan",s:"5 Jan",w:"Colombo to the airport",t:"Fly home",tag:"",o:[
-["04:15 Airport & Flight","Black chinos (Owned) or White cotton pants + Oatmeal/Charcoal tee + Sand/Chambray linen overshirt + White sneakers."]
+["04:15 Airport & Flight",["oatTee","sandOver","blackChinos","whiteSneakers"]]
 ],i:[
 ["04:15","Leave hotel","About 40 to 50 min to the airport by expressway. Pre-book the car."],
 ["05:00","Check-in and immigration","Aim to be there at least 3 hrs before departure."],
@@ -176,6 +180,53 @@ var W=[
 ["w21","Wet-clothes ziplock / laundry bag","Separates damp swimwear on 1 Jan and 4 Jan travel days.",""]
 ]}
 ];
+var G={
+blackChinos:["pants","#22262e","Black Chinos"],
+whitePants:["pants","#f7f5ef","White Pants"],
+sandShorts:["shorts","#d5bc96","Sand Shorts"],
+oliveShorts:["shorts","#556347","Olive Shorts"],
+navyTrunks:["trunks","#1e3557","Navy Trunks"],
+terraTrunks:["trunks","#c56343","Terra Trunks"],
+oatTee:["tee","#ebe3d5","Oatmeal Tee"],
+whiteTee:["tee","#f7f5ef","White Tee"],
+blackTee:["tee","#1c1f24","Black Tee"],
+oliveTee:["tee","#556347","Olive Tee"],
+sandOver:["overshirt","#d5bc96","Sand Overshirt"],
+sageCamp:["camp","#7e9a81","Sage Shirt"],
+navyCamp:["camp","#243c5a","Navy Print"],
+skyPolo:["polo","#7eb6d9","Sky Blue Polo"],
+rash:["rash","#1c2430","UV Rash Guard"],
+whiteSneakers:["sneakers","#f7f5ef","White Sneakers"],
+blackSlides:["slides","#1e2228","Black Slides"],
+brownSandals:["sandals","#8b5a2b","Brown Sandals"],
+cap:["cap","#d5bc96","Sand Cap"],
+towel:["towel","#475569","Dry Towel"],
+spray:["spray","#0f7b83","Bug Spray"],
+passport:["passport","#1e3a5f","Passport"]
+};
+var S='stroke="rgba(100,116,139,.65)" stroke-width="1.6" stroke-linejoin="round" stroke-linecap="round"';
+function svgIcon(type,fill){
+var p="";
+if(type==="tee")p='<path d="M12 8 L5 13 L8 19 L12 17 L12 33 L28 33 L28 17 L32 19 L35 13 L28 8 Q20 13 12 8 Z" fill="'+fill+'" '+S+'/>';
+else if(type==="camp")p='<path d="M12 8 L5 13 L8 19 L12 17 L12 33 L28 33 L28 17 L32 19 L35 13 L28 8 L23 10 L20 16 L17 10 Z" fill="'+fill+'" '+S+'/><path d="M20 16 L20 33 M17 10 L15 15 L20 16 M23 10 L25 15 L20 16" fill="none" '+S+'/>';
+else if(type==="polo")p='<path d="M12 8 L5 13 L8 19 L12 17 L12 33 L28 33 L28 17 L32 19 L35 13 L28 8 L20 11 Z" fill="'+fill+'" '+S+'/><path d="M15 8 L20 14 L25 8 M20 14 L20 20" fill="none" '+S+'/>';
+else if(type==="overshirt")p='<path d="M12 8 L4 21 L8 23 L12 15 L12 33 L28 33 L28 15 L32 23 L36 21 L28 8 L20 11 Z" fill="'+fill+'" '+S+'/><path d="M20 11 L20 33" fill="none" '+S+'/>';
+else if(type==="rash")p='<path d="M13 8 L4 20 L8 23 L13 14 L13 33 L27 33 L27 14 L32 23 L36 20 L27 8 Q20 11 13 8 Z" fill="'+fill+'" '+S+'/><path d="M13 8 L17 15 M27 8 L23 15" fill="none" '+S+'/>';
+else if(type==="pants")p='<path d="M12 6 L28 6 L30 34 L23 34 L20 16 L17 34 L10 34 Z" fill="'+fill+'" '+S+'/><path d="M12 10 L28 10" fill="none" '+S+'/>';
+else if(type==="shorts")p='<path d="M11 8 L29 8 L31 25 L22 25 L20 18 L18 25 L9 25 Z" fill="'+fill+'" '+S+'/><path d="M11 12 L29 12" fill="none" '+S+'/>';
+else if(type==="trunks")p='<path d="M11 8 L29 8 L31 24 L22 24 L20 17 L18 24 L9 24 Z" fill="'+fill+'" '+S+'/><path d="M18 11 L20 15 L22 11" fill="none" stroke="#ffffff" stroke-width="1.6" stroke-linecap="round"/>';
+else if(type==="sneakers")p='<path d="M6 25 Q6 20 12 18 L17 13 L23 17 Q28 18 33 22 Q35 24 34 27 L6 27 Z" fill="'+fill+'" '+S+'/><path d="M6 27 L34 27 L34 30 L6 30 Z" fill="#ffffff" '+S+'/>';
+else if(type==="slides")p='<rect x="9" y="7" width="9" height="26" rx="4.5" fill="'+fill+'" '+S+'/><rect x="8" y="14" width="11" height="7" rx="2" fill="'+fill+'" '+S+'/><rect x="22" y="7" width="9" height="26" rx="4.5" fill="'+fill+'" '+S+'/><rect x="21" y="14" width="11" height="7" rx="2" fill="'+fill+'" '+S+'/>';
+else if(type==="sandals")p='<rect x="10" y="7" width="8" height="26" rx="4" fill="#d6b48a" '+S+'/><path d="M10 15 L18 20 M18 15 L10 20" stroke="'+fill+'" stroke-width="2.2" stroke-linecap="round"/><rect x="22" y="7" width="8" height="26" rx="4" fill="#d6b48a" '+S+'/><path d="M22 15 L30 20 M30 15 L22 20" stroke="'+fill+'" stroke-width="2.2" stroke-linecap="round"/>';
+else if(type==="cap")p='<path d="M9 22 Q9 12 20 12 Q30 12 30 22 Z" fill="'+fill+'" '+S+'/><path d="M9 22 L35 23 Q34 26 27 25 L9 22 Z" fill="'+fill+'" '+S+'/>';
+else if(type==="towel")p='<rect x="10" y="7" width="20" height="26" rx="2" fill="'+fill+'" '+S+'/><path d="M10 25 L30 25 M10 28 L30 28" stroke="#e2e8f0" stroke-width="1.5"/>';
+else if(type==="spray")p='<rect x="14" y="14" width="12" height="19" rx="3" fill="'+fill+'" '+S+'/><rect x="17" y="8" width="6" height="6" rx="1" fill="#e2e8f0" '+S+'/><path d="M23 10 L26 10" stroke="#94a3b8" stroke-width="1.8" stroke-linecap="round"/>';
+else if(type==="passport")p='<rect x="11" y="7" width="18" height="26" rx="2" fill="'+fill+'" '+S+'/><circle cx="20" cy="18" r="4.5" fill="none" stroke="#f0b25a" stroke-width="1.4"/><path d="M15 26 L25 26" stroke="#f0b25a" stroke-width="1.4"/>';
+return '<svg viewBox="0 0 40 40" aria-hidden="true">'+p+'</svg>'}
+function renderGarments(keys){
+return '<div class="garments">'+keys.map(function(k){
+var g=G[k];if(!g)return "";
+return '<div class="garment">'+svgIcon(g[0],g[1])+'<span>'+esc(g[2])+'</span></div>'}).join("")+'</div>'}
 var main=document.getElementById("days"),chips=document.getElementById("chips");
 var cur=0,STORE="sl_wardrobe_v1";
 function esc(s){return s.replace(/&/g,"&amp;").replace(/</g,"&lt;")}
@@ -192,7 +243,7 @@ x.i.forEach(function(r){h+='<li><span class="t">'+r[0]+'</span><span><span class
 h+="</ul>";
 if(x.o&&x.o.length){
 h+='<div class="outfit"><div class="outfit-title">What to wear today</div>';
-x.o.forEach(function(row){h+='<div class="outfit-row"><b>'+esc(row[0])+'</b><span>'+esc(row[1])+'</span></div>'});
+x.o.forEach(function(row){h+='<div class="outfit-row"><b>'+esc(row[0])+'</b>'+renderGarments(row[1])+'</div>'});
 h+='</div>'}
 s.innerHTML=h;main.appendChild(s)});
 var oc=document.createElement("button");oc.className="chip";oc.type="button";oc.dataset.key="outfits";
@@ -204,7 +255,7 @@ var oh='<div class="pack-head"><h2>What to Wear When (30 Dec – 5 Jan)</h2></di
 D.forEach(function(x){
 oh+='<div class="when-day"><h3>'+esc(x.d)+' — '+esc(x.t)+'</h3>';
 (x.o||[]).forEach(function(row){
-oh+='<div class="when-row"><span class="when-slot">'+esc(row[0])+'</span><span class="d">'+esc(row[1])+'</span></div>'});
+oh+='<div class="when-row"><span class="when-slot">'+esc(row[0])+'</span>'+renderGarments(row[1])+'</div>'});
 oh+='</div>'});
 os.innerHTML=oh;main.appendChild(os);
 var wc=document.createElement("button");wc.className="chip";wc.type="button";wc.dataset.key="wardrobe";
