@@ -33,8 +33,16 @@ li:first-child{border-top:0}
 .t{color:var(--accent);font-weight:600;font-size:14px;font-variant-numeric:tabular-nums;white-space:nowrap;min-width:48px}
 .n{font-weight:600}
 .d{color:var(--mute);font-size:14.5px}
-.outfit{background:var(--sunbg);border-radius:12px;padding:10px 12px;margin:10px 0 8px;display:grid;grid-template-columns:auto 1fr;gap:12px;align-items:baseline}
-.outfit .t{color:var(--sun)}
+.outfit{background:var(--sunbg);border-radius:12px;padding:10px 14px;margin:12px 0 8px}
+.outfit-title{font:700 13px "Bricolage Grotesque",sans-serif;color:var(--sun);text-transform:uppercase;letter-spacing:.04em;margin-bottom:6px}
+.outfit-row{display:grid;grid-template-columns:110px 1fr;gap:10px;padding:5px 0;border-top:1px solid color-mix(in srgb,var(--sun) 20%,transparent);font-size:14px}
+.outfit-row:first-of-type{border-top:0}
+.outfit-row b{color:var(--sun);font-weight:600;font-size:13px}
+.when-day{padding:14px 0;border-top:1px solid var(--line)}
+.when-day:first-of-type{border-top:0}
+.when-day h3{font:700 17px "Bricolage Grotesque",sans-serif;margin:0 0 8px;color:var(--accent)}
+.when-row{display:grid;grid-template-columns:130px 1fr;gap:12px;padding:6px 0;font-size:14.5px;align-items:baseline}
+.when-slot{font-weight:600;color:var(--ink);font-size:13.5px}
 .pack-head{display:flex;justify-content:space-between;align-items:center;gap:12px;padding-bottom:10px;border-bottom:1px solid var(--line)}
 .pack-head h2{font:700 20px/1.2 "Bricolage Grotesque",Georgia,serif;margin:0}
 .pack-meta{display:flex;align-items:center;gap:10px;font-size:13.5px;color:var(--mute)}
@@ -45,7 +53,8 @@ li:first-child{border-top:0}
 .pack-item input{margin-top:3px;width:16px;height:16px;accent-color:var(--accent);flex:0 0 auto;cursor:pointer}
 .pack-item input:checked+span .n{text-decoration:line-through;color:var(--mute)}
 .badge{display:inline-block;background:var(--sunbg);color:var(--sun);font:600 11px Figtree,sans-serif;padding:2px 7px;border-radius:999px;margin-left:6px;vertical-align:middle}
-@media (max-width:420px){li,.outfit{grid-template-columns:auto 1fr;gap:10px}}
+@media (max-width:480px){.outfit-row,.when-row{grid-template-columns:1fr;gap:2px}}
+@media (max-width:420px){li{grid-template-columns:auto 1fr;gap:10px}}
 @media (prefers-reduced-motion:reduce){*{scroll-behavior:auto!important}}
 </style>
 </head>
@@ -57,7 +66,11 @@ li:first-child{border-top:0}
 <main id="days"></main>
 <script>
 var D=[
-{d:"Wed 30 Dec",s:"30 Dec",w:"Colombo to Ahangama to Madiha",t:"Arrive and settle in",tag:"",o:"Day: sand/olive shorts or navy chinos + oatmeal/white tee + clean white sneakers (keep navy/teal swimwear in daypack for Kai). Night: navy/sage camp-collar shirt + shorts + black/tan slides.",i:[
+{d:"Wed 30 Dec",s:"30 Dec",w:"Colombo to Ahangama to Madiha",t:"Arrive and settle in",tag:"",o:[
+["07:15 Flight & Van","Dark Navy chinos + Oatmeal/White tee + Sand linen overshirt (AC) + White sneakers. Pack Navy/Teal swim trunks + slides in daypack."],
+["17:15 Kai Ahangama","Navy or Terracotta swim trunks + open Oatmeal tee + Black/Tan slides."],
+["19:30 Doctor's House","Sand chino shorts + Navy/Ecru patterned camp-collar shirt + Black/Tan slides."]
+],i:[
 ["07:15","Be at Chennai airport","International check-in."],
 ["10:15","Flight to Colombo","Flight departure."],
 ["11:30","Land","Sri Lanka time is 30 min ahead of India."],
@@ -68,33 +81,52 @@ var D=[
 ["18:15","Check in at Dreamscape Villa","Freshen up, rest."],
 ["19:30","Head to The Doctor's House","A short tuk-tuk ride."],
 ["20:00","Dinner and party at The Doctor's House","Wood-fired pizza dinner, then DJs and music (6 pm to midnight on Wednesdays, and Dec 30 is a Wednesday)."]]},
-{d:"Thu 31 Dec",s:"31 Dec",w:"Madiha to Ahangama (placeholder)",t:"New Year’s Eve",tag:"NYE",o:"Day & Sauna: terracotta/navy boardshorts + oatmeal tee + slides (bring dry trunks). NYE Night: white cotton pants + sage green or navy botanical camp-collar shirt + clean white sneakers or brown leather sandals.",i:[
+{d:"Thu 31 Dec",s:"31 Dec",w:"Madiha to Ahangama (placeholder)",t:"New Year’s Eve",tag:"NYE",o:[
+["10:30 Kai & Coco Kitchen","Terracotta/Teal boardshorts + Oatmeal tee + Black/Tan slides."],
+["15:30 Ember & Ice Sauna","Swim trunks + microfiber towel (bring a dry spare pair of trunks/underwear)."],
+["19:30 NYE Dinner & Party","White cotton pants (Owned) + Sage Green (or Navy botanical) camp-collar linen shirt + clean White sneakers or Cognac brown leather sandals."]
+],i:[
 ["10:30","Kai Beach Club & Pool","Pool, daybeds, and oceanfront vibes in Ahangama."],
 ["13:30","Lunch at Coco Kitchen","Fresh seafood, curries, and coastal dining in Ahangama."],
 ["15:30","Sauna at Ember & Ice","Sauna and ice bath session in Ahangama to reset before tonight."],
 ["19:30","NYE dinner","Ceylon Sliders in Ahangama, or the Closenberg gala dinner in Galle if tickets exist."],
 ["23:30","Countdown and party","Ahangama or Closenberg in Galle. Confirm tickets first and pre-book a driver back."]]},
-{d:"Fri 1 Jan",s:"1 Jan",w:"Ahangama to Hiriketiya",t:"Recover, then move east",tag:"",o:"Brunch (Smoke & Bitters): sage or off-white linen shirt + sand/khaki chino shorts + slides. Night (Secret Jungle Party): black/charcoal breathable tee + olive/dark shorts + closed sneakers + mosquito spray.",i:[
+{d:"Fri 1 Jan",s:"1 Jan",w:"Ahangama to Hiriketiya",t:"Recover, then move east",tag:"",o:[
+["13:00 Smoke & Bitters","Sand/Khaki chino shorts + Sage Green or Ecru linen shirt + Black/Tan slides + sunglasses."],
+["21:30 Secret Jungle Party","Olive Green chino shorts + Black breathable tee/tank + closed White sneakers + mosquito repellent."]
+],i:[
 ["12:00","Check out from Dreamscape Villa","Pack up and head towards Hiriketiya."],
 ["13:00","Brunch at Smoke & Bitters","Pehembiya Beach (Dickwella / Hiriketiya). Asia’s 50 Best Bars cocktail bar and smokehouse. Pre-book a table for six."],
 ["15:30","Check in at Chill Vibes Hostel","Your base for Jan 1, 2 and 3."],
 ["17:45","Bay sunset","Drinks on the sand."],
 ["19:30","Dinner","Book a table for six."],
 ["21:30","Secret Jungle Party","Famous Friday night party in the jungle near Hiriketiya with live DJs and dancing till late."]]},
-{d:"Sat 2 Jan",s:"2 Jan",w:"Hiriketiya",t:"Surf, temple and a night out",tag:"",o:"Morning: navy/black swim trunks + black/navy UV rash guard. Afternoon & Dots Bay House: dry terracotta/navy trunks or olive shorts + patterned camp-collar shirt + slides.",i:[
+{d:"Sat 2 Jan",s:"2 Jan",w:"Hiriketiya",t:"Surf, temple and a night out",tag:"",o:[
+["07:00 Turtle Point","Navy/Black swim trunks + Black/Navy UV surf rash guard (UPF 50+) + slides."],
+["10:00 La Playa & Cocosa","Dry Terracotta/Teal trunks or Olive shorts + Oatmeal tee + Sand cap + slides."],
+["19:30 Dots Bay House","Sand or Olive chino shorts + Navy/Ecru patterned camp-collar shirt + Black/Tan slides."]
+],i:[
 ["07:00","Snorkelling at Turtle Point","Swim with sea turtles in the calm morning waters."],
 ["10:00","Chill at La Playa Hiriketiya","Beachfront daybeds, pool, and afternoon drinks by the bay."],
 ["14:00","Lunch at Cocosa","Tropical sushi, craft cocktails, and relaxed vibes in Hiriketiya."],
 ["17:45","Bay sunset","Drinks on the sand."],
 ["19:30","Dinner at Dots Bay House","On Hiriketiya beach. Book a table for six."],
 ["21:30","Saturday night party at Dots Bay House","Live music, DJ, and beach party. The biggest night of the week in Hiriketiya."]]},
-{d:"Sun 3 Jan",s:"3 Jan",w:"Hiriketiya",t:"Last full night",tag:"",o:"Surf: quick-dry trunks + black/navy UV rash guard. The Ruins & Hostel Games: sand shorts + white/olive tee + open sand/chambray linen overshirt + slides.",i:[
+{d:"Sun 3 Jan",s:"3 Jan",w:"Hiriketiya",t:"Last full night",tag:"",o:[
+["07:00 Morning Surf","Quick-dry boardshorts + Black/Navy UV surf rash guard + anti-chafe balm."],
+["10:00 The Ruins & Sunset","Dry swim shorts + White/Olive tee + open Sand/Chambray linen overshirt + slides."],
+["19:30 Dinner & Hostel Games","Olive or Sand shorts + clean breathable tee + Black/Tan slides."]
+],i:[
 ["07:00","Morning surf at the bay","Early morning session at Hiriketiya bay."],
 ["10:00","Chill & lunch at The Ruins","Waterfront loungers, ocean breeze, and coastal lunch right by the bay."],
 ["17:45","Bay sunset","Your last one in Hiriketiya."],
 ["19:30","Dinner","Book a table for six."],
 ["21:30","Hostel games","Social games and drinks at Chill Vibes Hostel before tomorrow's drive."]]},
-{d:"Mon 4 Jan",s:"4 Jan",w:"Hiriketiya to Colombo",t:"Last night: Colombo casino",tag:"",o:"Morning/Galle: surf gear, then olive/sand shorts + white/oatmeal tee for Galle Fort. Colombo Casino (Strict): dark navy chinos (or clean white cotton pants) + navy/sky-blue collared shirt or polo + clean white sneakers/tan loafers + sand overshirt for AC.",i:[
+{d:"Mon 4 Jan",s:"4 Jan",w:"Hiriketiya to Colombo",t:"Last night: Colombo casino",tag:"",o:[
+["07:00 Final Morning Surf","Quick-dry boardshorts + Black/Navy UV surf rash guard."],
+["11:30 Galle Fort Lunch","Sand/Olive shorts + White or Oatmeal tee + slides/sneakers + cap & sunglasses."],
+["19:00 Colombo & Casino (Strict)","Dark Navy chinos (or clean White cotton pants) + Crisp Navy/Sky-Blue collared shirt or polo + closed-toe White sneakers or Tan loafers + Sand overshirt for AC. No shorts, flip-flops, or caps; bring original passport."]
+],i:[
 ["07:00","Morning surf at the bay","Final surf session at Hiriketiya before heading to Colombo."],
 ["09:30","Breakfast and coffee","Slow morning by the bay before packing."],
 ["11:30","Check out & leave for Galle","Pack up and head along the expressway towards Galle Fort."],
@@ -104,7 +136,9 @@ var D=[
 ["19:00","Dinner in Colombo","Book a table for six. Ministry of Crab (Dutch Hospital) is a popular pick."],
 ["21:00","Casino night","Bring passports (21+). Smart casual: no flip-flops or beachwear. Aim to leave by 00:30."],
 ["00:30","Back to the hotel","Pack before you go out. Alarm for 03:45."]]},
-{d:"Tue 5 Jan",s:"5 Jan",w:"Colombo to the airport",t:"Fly home",tag:"",o:"Dark navy chinos (or white cotton pants) + breathable oatmeal/charcoal tee + sand/chambray linen overshirt + white sneakers for the early morning AC flight.",i:[
+{d:"Tue 5 Jan",s:"5 Jan",w:"Colombo to the airport",t:"Fly home",tag:"",o:[
+["04:15 Airport & Flight","Dark Navy chinos (or White cotton pants) + Oatmeal/Charcoal tee + Sand/Chambray linen overshirt + White sneakers."]
+],i:[
 ["04:15","Leave hotel","About 40 to 50 min to the airport by expressway. Pre-book the car."],
 ["05:00","Check-in and immigration","Aim to be there at least 3 hrs before departure."],
 ["08:05","Flight Colombo to Chennai","Home."]]}
@@ -148,7 +182,7 @@ function esc(s){return s.replace(/&/g,"&amp;").replace(/</g,"&lt;")}
 function loadPack(){try{return JSON.parse(localStorage.getItem(STORE)||"{}")}catch(e){return{}}}
 function savePack(m){try{localStorage.setItem(STORE,JSON.stringify(m))}catch(e){}}
 D.forEach(function(x,k){
-var c=document.createElement("button");c.className="chip";c.type="button";
+var c=document.createElement("button");c.className="chip";c.type="button";c.dataset.key=String(k);
 c.innerHTML="<b>"+esc(x.s)+"</b>"+esc(x.d.split(" ")[0]);
 c.onclick=function(){cur=k;render();window.scrollTo({top:0})};
 chips.appendChild(c);
@@ -156,9 +190,24 @@ var s=document.createElement("section");s.className="day";s.id="day"+k;
 var h=(x.tag?'<span class="tag">'+esc(x.tag)+'</span>':'')+"<ul>";
 x.i.forEach(function(r){h+='<li><span class="t">'+r[0]+'</span><span><span class="n">'+esc(r[1])+'</span><br><span class="d">'+esc(r[2])+'</span></span></li>'});
 h+="</ul>";
-if(x.o){h+='<div class="outfit"><span class="t">Outfit</span><span class="d">'+esc(x.o)+'</span></div>'}
+if(x.o&&x.o.length){
+h+='<div class="outfit"><div class="outfit-title">What to wear today</div>';
+x.o.forEach(function(row){h+='<div class="outfit-row"><b>'+esc(row[0])+'</b><span>'+esc(row[1])+'</span></div>'});
+h+='</div>'}
 s.innerHTML=h;main.appendChild(s)});
-var wc=document.createElement("button");wc.className="chip";wc.type="button";
+var oc=document.createElement("button");oc.className="chip";oc.type="button";oc.dataset.key="outfits";
+oc.innerHTML="<b>When</b>Outfits";
+oc.onclick=function(){cur="outfits";render();window.scrollTo({top:0})};
+chips.appendChild(oc);
+var os=document.createElement("section");os.className="day";os.id="outfits";
+var oh='<div class="pack-head"><h2>What to Wear When (30 Dec – 5 Jan)</h2></div>';
+D.forEach(function(x){
+oh+='<div class="when-day"><h3>'+esc(x.d)+' — '+esc(x.t)+'</h3>';
+(x.o||[]).forEach(function(row){
+oh+='<div class="when-row"><span class="when-slot">'+esc(row[0])+'</span><span class="d">'+esc(row[1])+'</span></div>'});
+oh+='</div>'});
+os.innerHTML=oh;main.appendChild(os);
+var wc=document.createElement("button");wc.className="chip";wc.type="button";wc.dataset.key="wardrobe";
 wc.innerHTML="<b>Pack</b>Wardrobe";
 wc.onclick=function(){cur="wardrobe";render();window.scrollTo({top:0})};
 chips.appendChild(wc);
@@ -186,10 +235,10 @@ main.appendChild(ws);
 renderWardrobe();
 function render(){
 D.forEach(function(x,k){document.getElementById("day"+k).hidden=(k!==cur)});
+os.hidden=(cur!=="outfits");
 ws.hidden=(cur!=="wardrobe");
-Array.prototype.forEach.call(chips.children,function(c,k){
-var active=(k<D.length)?(k===cur):(cur==="wardrobe");
-c.setAttribute("aria-current",active)});
+Array.prototype.forEach.call(chips.children,function(c){
+c.setAttribute("aria-current",c.dataset.key===String(cur))});
 }
 render();
 </script>
