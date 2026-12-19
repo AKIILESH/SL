@@ -113,10 +113,10 @@ var D=[
 ["21:30 Secret Jungle Party",["blackTee","oliveShorts","whiteSneakers","spray"]]
 ],i:[
 ["12:00","Check out from Dreamscape Villa","Pack up and head towards Hiriketiya."],
-["13:00","Brunch at Smoke & Bitters","Pehembiya Beach (Dickwella / Hiriketiya). Asia’s 50 Best Bars cocktail bar and smokehouse. Pre-book a table for six."],
+["13:00","Brunch at Smoke & Bitters","Pehembiya Beach (Dickwella / Hiriketiya). Asia’s 50 Best Bars cocktail bar and smokehouse. Pre-book a table for five."],
 ["15:30","Check in at Chill Vibes Hostel","Your base for Jan 1, 2 and 3."],
 ["17:45","Bay sunset","Drinks on the sand."],
-["19:30","Dinner","Book a table for six."],
+["19:30","Dinner","Book a table for five."],
 ["21:30","Secret Jungle Party","Famous Friday night party in the jungle near Hiriketiya with live DJs and dancing till late."]]},
 {d:"Sat 2 Jan",s:"2 Jan",w:"Hiriketiya",t:"Surf, temple and a night out",tag:"",o:[
 ["07:00 Turtle Point",["rash","navyTrunks","blackSlides"]],
@@ -127,7 +127,7 @@ var D=[
 ["10:00","Chill at La Playa Hiriketiya","Beachfront daybeds, pool, and afternoon drinks by the bay."],
 ["14:00","Lunch at Cocosa","Tropical sushi, craft cocktails, and relaxed vibes in Hiriketiya."],
 ["17:45","Bay sunset","Drinks on the sand."],
-["19:30","Dinner at Dots Bay House","On Hiriketiya beach. Book a table for six."],
+["19:30","Dinner at Dots Bay House","On Hiriketiya beach. Book a table for five."],
 ["21:30","Saturday night party at Dots Bay House","Live music, DJ, and beach party. The biggest night of the week in Hiriketiya."]]},
 {d:"Sun 3 Jan",s:"3 Jan",w:"Hiriketiya",t:"Last full night",tag:"",o:[
 ["07:00 Morning Surf",["rash","sageTrunks","towel"]],
@@ -137,7 +137,7 @@ var D=[
 ["07:00","Morning surf at the bay","Early morning session at Hiriketiya bay."],
 ["10:00","Chill & lunch at The Ruins","Waterfront loungers, ocean breeze, and coastal lunch right by the bay."],
 ["17:45","Bay sunset","Your last one in Hiriketiya."],
-["19:30","Dinner","Book a table for six."],
+["19:30","Dinner","Book a table for five."],
 ["21:30","Hostel games","Social games and drinks at Chill Vibes Hostel before tomorrow's drive."]]},
 {d:"Mon 4 Jan",s:"4 Jan",w:"Hiriketiya to Colombo",t:"Last night: Colombo casino",tag:"",o:[
 ["07:00 Final Morning Surf",["rash","navyTrunks","towel"]],
@@ -150,7 +150,7 @@ var D=[
 ["13:00","Lunch in Galle","Explore Galle Fort cafes and colonial streets for lunch."],
 ["15:00","Drive to Colombo","Take the expressway from Galle to Colombo (~2 hrs). Check in around 17:00."],
 ["17:45","Galle Face Green","Sunset walk and street snacks by the sea."],
-["19:00","Dinner in Colombo","Book a table for six. Ministry of Crab (Dutch Hospital) is a popular pick."],
+["19:00","Dinner in Colombo","Book a table for five. Ministry of Crab (Dutch Hospital) is a popular pick."],
 ["21:00","Casino night","Bring passports (21+). Smart casual: no flip-flops or beachwear. Aim to leave by 00:30."],
 ["00:30","Back to the hotel","Pack before you go out. Alarm for 03:45."]]},
 {d:"Tue 5 Jan",s:"5 Jan",w:"Colombo to the airport",t:"Fly home",tag:"",o:[
@@ -362,7 +362,7 @@ g.items.forEach(function(it){var q=it[4]||1;gTot+=q;if(st.packed[it[0]])gDone+=q
 var ge=document.getElementById("gcnt"+gi);if(ge)ge.textContent=gDone+" / "+gTot+" items"})}
 main.appendChild(ws);
 renderWardrobe();
-var SPENT_STORE="sl_spent_v1",GROUP_SIZE=6;
+var SPENT_STORE="sl_spent_v1",GROUP_SIZE=5;
 var DEFAULT_SPENT=[
 {id:"s1",name:"Flights (Chennai ↔ Colombo)",amt:29680,mode:"pp",note:"Round-trip flights (30 Dec – 5 Jan)"},
 {id:"s2",name:"Chill Vibes Hostel (3 nights)",amt:5580,mode:"pp",note:"₹1,860 / night / person × 3 nights (1, 2, 3 Jan)"}
@@ -387,11 +387,11 @@ h+='<div class="pack-stats"><div class="pack-stat"><b>'+fmtINR(ppTotal)+'</b><sp
 list.forEach(function(it,idx){
 var pp=(it.mode==="grp")?(it.amt/GROUP_SIZE):it.amt;
 var grp=(it.mode==="grp")?it.amt:(it.amt*GROUP_SIZE);
-var modeLabel=(it.mode==="grp")?"Group total (÷6)":"Per person";
+var modeLabel=(it.mode==="grp")?"Group total (÷"+GROUP_SIZE+")":"Per person";
 h+='<div class="spent-row"><div><span class="n">'+esc(it.name)+'</span><span class="badge">'+modeLabel+'</span><br><span class="d">'+esc(it.note||"")+'</span></div>';
 h+='<div class="spent-amt"><b>'+fmtINR(pp)+' / person</b><small>'+fmtINR(grp)+' group</small>';
-h+='<div class="spent-actions"><button type="button" class="mini-btn" data-toggle="'+idx+'">Switch to '+(it.mode==="grp"?"per person":"group ÷6")+'</button><button type="button" class="mini-btn" data-del="'+idx+'">Remove</button></div></div></div>'});
-h+='<form class="spent-form" id="spentForm"><input type="text" id="spName" placeholder="Expense (e.g. Dreamscape Villa)" required><input type="number" id="spAmt" placeholder="Amount (₹)" min="1" step="any" required><select id="spMode"><option value="pp">Per person</option><option value="grp">Group total (÷6)</option></select><button type="submit">Add</button></form>';
+h+='<div class="spent-actions"><button type="button" class="mini-btn" data-toggle="'+idx+'">Switch to '+(it.mode==="grp"?"per person":"group ÷"+GROUP_SIZE)+'</button><button type="button" class="mini-btn" data-del="'+idx+'">Remove</button></div></div></div>'});
+h+='<form class="spent-form" id="spentForm"><input type="text" id="spName" placeholder="Expense (e.g. Dreamscape Villa)" required><input type="number" id="spAmt" placeholder="Amount (₹)" min="1" step="any" required><select id="spMode"><option value="pp">Per person</option><option value="grp">Group total (÷'+GROUP_SIZE+')</option></select><button type="submit">Add</button></form>';
 ss.innerHTML=h;
 ss.querySelectorAll("[data-toggle]").forEach(function(b){
 b.onclick=function(){var a=loadSpent(),i=+b.dataset.toggle;a[i].mode=(a[i].mode==="grp")?"pp":"grp";saveSpent(a);renderSpent()}});
@@ -402,7 +402,7 @@ document.getElementById("spentForm").onsubmit=function(e){
 e.preventDefault();
 var n=document.getElementById("spName").value.trim(),v=parseFloat(document.getElementById("spAmt").value),m=document.getElementById("spMode").value;
 if(!n||!(v>0))return;
-var a=loadSpent();a.push({id:"s"+Date.now(),name:n,amt:v,mode:m,note:m==="grp"?"Split across 6 travellers":"Per-person expense"});
+var a=loadSpent();a.push({id:"s"+Date.now(),name:n,amt:v,mode:m,note:m==="grp"?"Split across "+GROUP_SIZE+" travellers":"Per-person expense"});
 saveSpent(a);renderSpent()}}
 main.appendChild(ss);
 renderSpent();
