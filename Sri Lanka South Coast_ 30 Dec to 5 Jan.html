@@ -28,11 +28,32 @@ main{max-width:760px;margin:0 auto;padding:18px 20px 40px}
 .day[hidden]{display:none}
 .tag{display:inline-block;background:var(--sunbg);color:var(--sun);font:600 12px Figtree,sans-serif;padding:3px 10px;border-radius:999px;margin-bottom:10px}
 ul{list-style:none;margin:0;padding:0}
-li{display:grid;grid-template-columns:auto 1fr;gap:14px;padding:11px 0;border-top:1px solid var(--line);align-items:baseline}
+li{display:grid;grid-template-columns:auto 1fr;gap:14px;padding:11px 0;border-top:1px solid var(--line);align-items:start}
+li.has-place{grid-template-columns:auto 1fr 68px}
 li:first-child{border-top:0}
-.t{color:var(--accent);font-weight:600;font-size:14px;font-variant-numeric:tabular-nums;white-space:nowrap;min-width:48px}
+.t{color:var(--accent);font-weight:600;font-size:14px;font-variant-numeric:tabular-nums;white-space:nowrap;min-width:48px;padding-top:2px}
 .n{font-weight:600}
 .d{color:var(--mute);font-size:14.5px}
+.place-slot{width:68px;height:68px;border-radius:12px;overflow:hidden;border:1px solid var(--line);background:var(--bg);flex-shrink:0;position:relative}
+.place-skel{width:100%;height:100%;background:linear-gradient(90deg,var(--bg) 25%,var(--line) 50%,var(--bg) 75%);background-size:200% 100%;animation:shimmer 1.4s infinite}
+@keyframes shimmer{0%{background-position:200% 0}100%{background-position:-200% 0}}
+.place-btn{display:block;width:100%;height:100%;padding:0;border:0;background:none;cursor:pointer;position:relative}
+.place-btn img{width:100%;height:100%;object-fit:cover;display:block;transition:transform .2s ease}
+.place-btn:hover img{transform:scale(1.05)}
+.place-fb{width:100%;height:100%;display:flex;align-items:center;justify-content:center;color:var(--accent);background:var(--bg)}
+.place-fb svg{width:28px;height:28px;opacity:.85}
+.place-attr{font-size:11.5px;color:var(--mute);margin-top:6px}
+.place-attr a{color:var(--accent);text-decoration:none}
+.place-attr a:hover{text-decoration:underline}
+.modal{position:fixed;inset:0;z-index:50;background:rgba(6,16,20,.78);backdrop-filter:blur(4px);display:flex;align-items:center;justify-content:center;padding:18px}
+.modal[hidden]{display:none}
+.modal-card{background:var(--card);border:1px solid var(--line);border-radius:16px;max-width:540px;width:100%;overflow:hidden;box-shadow:0 20px 50px rgba(0,0,0,.35)}
+.modal-media{position:relative;background:var(--bg)}
+.modal-media img{width:100%;max-height:65vh;object-fit:cover;display:block}
+.modal-close{position:absolute;top:10px;right:10px;width:32px;height:32px;border-radius:999px;border:1px solid rgba(255,255,255,.3);background:rgba(10,20,24,.7);color:#ffffff;font:700 18px/1 Figtree,sans-serif;cursor:pointer;display:flex;align-items:center;justify-content:center}
+.modal-body{padding:14px 16px}
+.modal-body h3{font:700 18px/1.25 "Bricolage Grotesque",sans-serif;margin:0 0 4px}
+.modal-body p{margin:0;color:var(--mute);font-size:13.5px}
 .outfit{background:var(--sunbg);border-radius:12px;padding:12px 14px;margin:12px 0 8px}
 .outfit-title{font:700 13px "Bricolage Grotesque",sans-serif;color:var(--sun);text-transform:uppercase;letter-spacing:.04em;margin-bottom:10px}
 .outfit-grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(148px,1fr));gap:10px}
@@ -71,8 +92,8 @@ li:first-child{border-top:0}
 .spent-form input,.spent-form select{width:100%;border:1px solid var(--line);background:var(--bg);color:var(--ink);font:500 13.5px Figtree,sans-serif;padding:8px 10px;border-radius:10px}
 .spent-form button{border:0;background:var(--accent);color:var(--accent-ink);font:600 13.5px Figtree,sans-serif;padding:8px 14px;border-radius:10px;cursor:pointer;white-space:nowrap}
 @media (max-width:560px){.spent-form{grid-template-columns:1fr 1fr}.spent-form input:first-child,.spent-form button{grid-column:1 / -1}}
-@media (max-width:420px){li{grid-template-columns:auto 1fr;gap:10px}.outfit-grid{grid-template-columns:repeat(auto-fill,minmax(136px,1fr))}}
-@media (prefers-reduced-motion:reduce){*{scroll-behavior:auto!important}}
+@media (max-width:420px){li{grid-template-columns:auto 1fr;gap:10px}li.has-place{grid-template-columns:auto 1fr 56px}.place-slot{width:56px;height:56px;border-radius:10px}.outfit-grid{grid-template-columns:repeat(auto-fill,minmax(136px,1fr))}}
+@media (prefers-reduced-motion:reduce){*{scroll-behavior:auto!important}.place-skel{animation:none}}
 </style>
 </head>
 
@@ -81,6 +102,12 @@ li:first-child{border-top:0}
 <div class="chips" id="chips" role="tablist" aria-label="Dates"></div>
 </div></div>
 <main id="days"></main>
+<div class="modal" id="placeModal" hidden role="dialog" aria-modal="true" aria-labelledby="modalTitle">
+<div class="modal-card">
+<div class="modal-media"><img id="modalImg" alt=""><button type="button" class="modal-close" id="modalClose" aria-label="Close preview">&times;</button></div>
+<div class="modal-body"><h3 id="modalTitle"></h3><p id="modalAddr"></p><div class="place-attr" id="modalAttr"></div></div>
+</div>
+</div>
 <script>
 var D=[
 {d:"Wed 30 Dec",s:"30 Dec",w:"Colombo to Ahangama to Madiha",t:"Arrive and settle in",tag:"",o:[
@@ -290,9 +317,101 @@ var pills=keys.map(function(k){var g=G[k];return g?'<span class="outfit-pill">'+
 return '<div class="outfit-card"><b>'+esc(slot)+'</b>'+outfitSetSvg(keys)+'<div class="outfit-meta">'+pills+'</div></div>'}
 var main=document.getElementById("days"),chips=document.getElementById("chips");
 var cur=0,STORE="sl_wardrobe_v1";
-function esc(s){return s.replace(/&/g,"&amp;").replace(/</g,"&lt;")}
+function esc(s){return String(s).replace(/&/g,"&amp;").replace(/</g,"&lt;").replace(/"/g,"&quot;")}
 function loadPack(){try{return JSON.parse(localStorage.getItem(STORE)||"{}")}catch(e){return{}}}
 function savePack(m){try{localStorage.setItem(STORE,JSON.stringify(m))}catch(e){}}
+var placeCache=new Map();
+function fallbackSvg(cat){
+var s='fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"';
+if(cat==="airport")return '<svg viewBox="0 0 24 24" aria-hidden="true"><path d="M17.8 19.2 16 11l3.5-3.5C21 6 21.5 4 21 3c-1-.5-3 0-4.5 1.5L13 8 4.8 6.2c-.5-.1-.9.1-1.1.5l-.3.5c-.2.5-.1 1 .3 1.3L9 12l-2 3H4l-1 1 3 2 2 3 1-1v-3l3-2 3.5 5.3c.3.4.8.5 1.3.3l.5-.2c.4-.3.6-.7.5-1.2z" '+s+'/></svg>';
+if(cat==="restaurant")return '<svg viewBox="0 0 24 24" aria-hidden="true"><path d="M3 2v7c0 1.1.9 2 2 2h4a2 2 0 0 0 2-2V2M7 2v20M21 15V2a5 5 0 0 0-5 5v6c0 1.1.9 2 2 2h3Zm0 0v7" '+s+'/></svg>';
+if(cat==="hotel")return '<svg viewBox="0 0 24 24" aria-hidden="true"><path d="M2 20v-8a2 2 0 0 1 2-2h16a2 2 0 0 1 2 2v8M4 10V6a2 2 0 0 1 2-2h12a2 2 0 0 1 2 2v4M12 4v6M2 18h20" '+s+'/></svg>';
+if(cat==="beach"||cat==="surf")return '<svg viewBox="0 0 24 24" aria-hidden="true"><path d="M2 6c.6.5 1.2 1 2.5 1C7 7 7 5 9.5 5c2.6 0 2.4 2 5 2 2.5 0 2.5-2 5-2 1.3 0 1.9.5 2.5 1M2 12c.6.5 1.2 1 2.5 1 2.5 0 2.5-2 5-2 2.6 0 2.4 2 5 2 2.5 0 2.5-2 5-2 1.3 0 1.9.5 2.5 1M2 18c.6.5 1.2 1 2.5 1 2.5 0 2.5-2 5-2 2.6 0 2.4 2 5 2 2.5 0 2.5-2 5-2 1.3 0 1.9.5 2.5 1" '+s+'/></svg>';
+if(cat==="wellness")return '<svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 22c4.97 0 9-3.58 9-8 0-4-3-7-5-9-.5 2.5-2 4-4 4 0-3-1-5.5-3-7-1 3-6 6-6 12 0 4.42 4.03 8 9 8Z" '+s+'/></svg>';
+if(cat==="nightlife")return '<svg viewBox="0 0 24 24" aria-hidden="true"><path d="M8 22h8M12 11v11M19 3l-7 8-7-8Z" '+s+'/></svg>';
+return '<svg viewBox="0 0 24 24" aria-hidden="true"><path d="M20 10c0 6-8 12-8 12s-8-6-8-12a8 8 0 0 1 16 0Z" '+s+'/><circle cx="12" cy="10" r="3" '+s+'/></svg>'}
+function inferLocation(text,day){
+var t=text.toLowerCase();
+if(t.indexOf("chennai")!==-1)return "Chennai, India";
+if(t.indexOf("galle face green")!==-1||t.indexOf("ministry of crab")!==-1||t.indexOf("colombo")!==-1)return "Colombo, Sri Lanka";
+if(t.indexOf("doctor")!==-1||t.indexOf("absolute breeze")!==-1||t.indexOf("madiha")!==-1)return "Madiha, Matara, Sri Lanka";
+if(t.indexOf("hiriketiya")!==-1||t.indexOf("pehembiya")!==-1||t.indexOf("dickwella")!==-1||t.indexOf("the ruin")!==-1||t.indexOf("la playa")!==-1)return "Hiriketiya, Dickwella, Sri Lanka";
+if(t.indexOf("ahangama")!==-1||t.indexOf("ceylon sliders")!==-1||t.indexOf("ember")!==-1||t.indexOf("kai ")!==-1)return "Ahangama, Sri Lanka";
+if(t.indexOf("galle")!==-1||t.indexOf("closenberg")!==-1)return "Galle, Sri Lanka";
+var w=(day.w||"").replace(/\(.*?\)/g,"").split(" to ").pop().trim();
+if(w&&w.toLowerCase().indexOf("airport")===-1)return w+", Sri Lanka";
+return "Sri Lanka"}
+function extractPlaceInfo(r,day){
+var title=r[1]||"",desc=r[2]||"",full=title+" "+desc,low=full.toLowerCase(),tlow=title.toLowerCase();
+if(/^(arrivals|land|leave for|drive to|leave hotel|check-in and immigration|back to the hotel|breakfast and coffee|pool, drinks and sunset|dinner$)/i.test(title.trim())){
+if(tlow.trim()==="dinner in colombo"||low.indexOf("ministry of crab")!==-1)return{place:"Ministry of Crab",location:"Colombo, Sri Lanka",cat:"restaurant"};
+return null}
+if(low.indexOf("chennai airport")!==-1)return{place:"Chennai International Airport",location:"Chennai, India",cat:"airport"};
+if(/flight .*colombo|flight colombo/i.test(title))return{place:"Bandaranaike International Airport",location:"Colombo, Sri Lanka",cat:"airport"};
+if(low.indexOf("ministry of crab")!==-1)return{place:"Ministry of Crab",location:"Colombo, Sri Lanka",cat:"restaurant"};
+if(low.indexOf("ceylon sliders")!==-1&&tlow==="nye dinner")return{place:"Ceylon Sliders",location:"Ahangama, Sri Lanka",cat:"restaurant"};
+if(low.indexOf("closenberg")!==-1&&/countdown/i.test(title))return{place:"Closenberg Hotel",location:"Galle, Sri Lanka",cat:"hotel"};
+if(low.indexOf("galle fort")!==-1||/lunch in galle|leave for galle/i.test(title))return{place:"Galle Fort",location:"Galle, Sri Lanka",cat:"landmark"};
+if(low.indexOf("chill vibes hostel")!==-1)return{place:"Chill Vibes Hostel",location:"Hiriketiya, Dickwella, Sri Lanka",cat:"hotel"};
+if(/casino night/i.test(title))return null;
+if(/\bthe bay\b|bay sunset/i.test(tlow))return{place:"Hiriketiya Beach",location:"Hiriketiya, Dickwella, Sri Lanka",cat:/surf/i.test(title)?"surf":"beach"};
+var cleaned=title
+.replace(/^(be at|arrive at|check in at|check out from|check out & leave for|head to|dinner and party at|saturday night party at|chill & lunch at|chill at|brunch at|dinner at|dinner in|lunch in|lunch at|sauna at)\s+/i,"")
+.trim();
+if(!cleaned||/^(dinner|lunch|breakfast|brunch|party)$/i.test(cleaned))return null;
+if(/^kai\b/i.test(cleaned))cleaned="Kai Ahangama";
+if(/^the ruins$/i.test(cleaned))cleaned="The Ruin Beach Club";
+if(/^raa$/i.test(cleaned))cleaned="RAA Hiriketiya";
+var cat="landmark";
+if(/hostel|hotel|villa|breeze|closenberg/i.test(full))cat="hotel";
+else if(/dinner|lunch|brunch|kitchen|sliders|bitters|crab|raa|ruin|dots|playa|kai|doctor/i.test(full))cat="restaurant";
+else if(/sauna|ember/i.test(full))cat="wellness";
+else if(/party|jungle/i.test(full))cat="nightlife";
+else if(/surf/i.test(full))cat="surf";
+else if(/beach|green/i.test(full))cat="beach";
+return{place:cleaned,location:inferLocation(full,day),cat:cat}}
+function fetchPlaceImage(place,location){
+var key=place.toLowerCase()+"|"+location.toLowerCase();
+if(placeCache.has(key))return placeCache.get(key);
+var p=fetch("/api/place-image?place="+encodeURIComponent(place)+"&location="+encodeURIComponent(location))
+.then(function(res){return res.ok?res.json():{found:false}})
+.catch(function(){return{found:false}});
+placeCache.set(key,p);
+return p}
+var modal=document.getElementById("placeModal"),mImg=document.getElementById("modalImg"),mTitle=document.getElementById("modalTitle"),mAddr=document.getElementById("modalAddr"),mAttr=document.getElementById("modalAttr");
+function closePlaceModal(){modal.hidden=true;mImg.removeAttribute("src")}
+document.getElementById("modalClose").onclick=closePlaceModal;
+modal.onclick=function(e){if(e.target===modal)closePlaceModal()};
+document.addEventListener("keydown",function(e){if(e.key==="Escape"&&!modal.hidden)closePlaceModal()});
+function openPlaceModal(data){
+mImg.src=data.photoUrl;
+mImg.alt=data.placeName||"Place photo";
+mTitle.textContent=data.placeName||"";
+mAddr.textContent=data.formattedAddress||"";
+if(data.attributions&&data.attributions.length){
+mAttr.innerHTML="Photo by "+data.attributions.map(function(a){
+return '<a href="'+esc(a.uri)+'" target="_blank" rel="noopener noreferrer">'+esc(a.displayName)+"</a>"}).join(", ")+" &middot; Google Maps"}
+else{mAttr.textContent="Photo via Google Maps"}
+modal.hidden=false}
+function hydrateDayImages(dayIdx){
+var sec=document.getElementById("day"+dayIdx);if(!sec)return;
+sec.querySelectorAll(".place-slot[data-place]").forEach(function(slot){
+if(slot.dataset.loaded)return;
+slot.dataset.loaded="1";
+var place=slot.dataset.place,loc=slot.dataset.loc,cat=slot.dataset.cat;
+fetchPlaceImage(place,loc).then(function(data){
+if(data&&data.found&&data.photoUrl){
+var btn=document.createElement("button");
+btn.type="button";btn.className="place-btn";
+btn.setAttribute("aria-label","View larger photo of "+data.placeName);
+btn.title=data.placeName+(data.attributions&&data.attributions[0]?" — Photo: "+data.attributions[0].displayName:"");
+var img=document.createElement("img");
+img.src=data.photoUrl;img.alt=data.placeName;img.loading="lazy";img.decoding="async";
+img.onerror=function(){slot.innerHTML='<div class="place-fb" title="'+esc(place)+'">'+fallbackSvg(cat)+"</div>"};
+btn.appendChild(img);
+btn.onclick=function(){openPlaceModal(data)};
+slot.innerHTML="";slot.appendChild(btn)}
+else{slot.innerHTML='<div class="place-fb" title="'+esc(place)+'">'+fallbackSvg(cat)+"</div>"}})})}
 D.forEach(function(x,k){
 var c=document.createElement("button");c.className="chip";c.type="button";c.dataset.key=String(k);
 c.innerHTML="<b>"+esc(x.s)+"</b>"+esc(x.d.split(" ")[0]);
@@ -300,7 +419,12 @@ c.onclick=function(){cur=k;render();window.scrollTo({top:0})};
 chips.appendChild(c);
 var s=document.createElement("section");s.className="day";s.id="day"+k;
 var h=(x.tag?'<span class="tag">'+esc(x.tag)+'</span>':'')+"<ul>";
-x.i.forEach(function(r){h+='<li><span class="t">'+r[0]+'</span><span><span class="n">'+esc(r[1])+'</span><br><span class="d">'+esc(r[2])+'</span></span></li>'});
+x.i.forEach(function(r){
+var info=extractPlaceInfo(r,x);
+if(info){
+h+='<li class="has-place"><span class="t">'+r[0]+'</span><span><span class="n">'+esc(r[1])+'</span><br><span class="d">'+esc(r[2])+'</span></span><div class="place-slot" data-place="'+esc(info.place)+'" data-loc="'+esc(info.location)+'" data-cat="'+esc(info.cat)+'"><div class="place-skel" aria-hidden="true"></div></div></li>'}
+else{
+h+='<li><span class="t">'+r[0]+'</span><span><span class="n">'+esc(r[1])+'</span><br><span class="d">'+esc(r[2])+'</span></span></li>'}});
 h+="</ul>";
 if(x.o&&x.o.length){
 h+='<div class="outfit"><div class="outfit-title">What to wear today</div><div class="outfit-grid">';
@@ -413,6 +537,7 @@ ws.hidden=(cur!=="wardrobe");
 ss.hidden=(cur!=="spent");
 Array.prototype.forEach.call(chips.children,function(c){
 c.setAttribute("aria-current",c.dataset.key===String(cur))});
+if(typeof cur==="number")hydrateDayImages(cur);
 }
 render();
 </script>
