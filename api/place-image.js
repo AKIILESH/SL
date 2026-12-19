@@ -32,6 +32,18 @@ function significantTokens(str) {
     .filter((t) => t.length >= 3 && !STOP_WORDS.has(t));
 }
 
+function inferRegionCode(location) {
+  const loc = normalizeText(location);
+  if (loc.includes("chennai") || loc.includes("india")) return "IN";
+  return "LK";
+}
+
+function getCountryCode(candidate) {
+  const comps = Array.isArray(candidate && candidate.addressComponents) ? candidate.addressComponents : [];
+  const country = comps.find((c) => Array.isArray(c.types) && c.types.includes("country"));
+  return country && country.shortText ? country.shortText.toUpperCase() : "";
+}
+
 /**
  * Verify that a candidate place genuinely matches the requested place & location
  * so unrelated places with loosely similar names are rejected.
@@ -44,26 +56,25 @@ function isVerifiedMatch(candidate, requestedPlace, requestedLocation) {
   const candName = normalizeText(candidate.displayName.text);
   const candAddr = normalizeText(candidate.formattedAddress || "");
   const reqPlaceNorm = normalizeText(requestedPlace);
-  const reqLocTokens = significantTokens(requestedLocation);
+  const expectedRegion = inferRegionCode(requestedLocation);
 
-  // If a location was specified, ensure the address matches at least the country/region or city
-  if (reqLocTokens.length > 0) {
-    const locNorm = normalizeText(requestedLocation);
-    const expectsSriLanka = locNorm.includes("sri lanka") ||
-      ["colombo", "galle", "ahangama", "madiha", "hiriketiya", "dickwella", "mirissa", "weligama"].some((c) => locNorm.includes(c));
-    const expectsIndia = locNorm.includes("india") || locNorm.includes("chennai");
-
-    if (expectsSriLanka && candAddr && !candAddr.includes("sri lanka")) {
-      return false;
-    }
-    if (expectsIndia && candAddr && !candAddr.includes("india")) {
-      return false;
+  // Check country via addressComponents first (formattedAddress often omits country when regionCode is set)
+  const candCountry = getCountryCode(candidate);
+  if (candCountry && candCountry !== expectedRegion) {
+    return false;
+  }
+  if (!candCountry && candAddr) {
+    if (expectedRegion === "LK") {
+      const lkHints = ["sri lanka", "colombo", "galle", "ahangama", "madiha", "matara", "hiriketiya", "dickwella", "dikwella", "mirissa", "weligama", "katunayake"];
+      if (!lkHints.some((h) => candAddr.includes(h))) return false;
+    } else if (expectedRegion === "IN") {
+      if (!candAddr.includes("india") && !candAddr.includes("chennai") && !candAddr.includes("tamil nadu")) return false;
     }
   }
 
-  // Exact or substring match on normalized name (require non-trivial candidate name)
+  // Exact or substring match on normalized name (require non-trivial candidate name >= 3 chars)
   if (
-    candName.length >= 4 &&
+    candName.length >= 3 &&
     significantTokens(candName).length >= 1 &&
     (candName.includes(reqPlaceNorm) || reqPlaceNorm.includes(candName))
   ) {
@@ -89,12 +100,6 @@ function isVerifiedMatch(candidate, requestedPlace, requestedLocation) {
   return matched >= requiredMatches;
 }
 
-function inferRegionCode(location) {
-  const loc = normalizeText(location);
-  if (loc.includes("chennai") || loc.includes("india")) return "IN";
-  return "LK";
-}
-
 async function fetchPlaceDetails(placeId, apiKey) {
   const url = `${PLACES_API_BASE}/places/${encodeURIComponent(placeId)}`;
   const res = await fetch(url, {
@@ -113,19 +118,28 @@ async function fetchPlaceDetails(placeId, apiKey) {
 
 async function searchVerifiedPlace(place, location, apiKey) {
   const query = location ? `${place}, ${location}` : place;
+  const regionCode = inferRegionCode(location);
   const body = {
     textQuery: query,
     languageCode: "en",
-    regionCode: inferRegionCode(location),
+    regionCode,
     maxResultCount: 3
   };
+  if (regionCode === "LK") {
+    body.locationBias = {
+      rectangle: {
+        low: { latitude: 5.85, longitude: 79.65 },
+        high: { latitude: 7.35, longitude: 81.20 }
+      }
+    };
+  }
 
   const res = await fetch(`${PLACES_API_BASE}/places:searchText`, {
     method: "POST",
     headers: {
       "Content-Type": "application/json",
       "X-Goog-Api-Key": apiKey,
-      "X-Goog-FieldMask": "places.id,places.displayName,places.formattedAddress,places.photos"
+      "X-Goog-FieldMask": "places.id,places.displayName,places.formattedAddress,places.addressComponents,places.photos"
     },
     body: JSON.stringify(body)
   });
@@ -163,6 +177,8 @@ async function fetchPhotoUri(photoName, apiKey, maxWidthPx = 800) {
 
 function sendJson(res, status, payload, cacheSeconds = 0) {
   res.statusCode = status;
+  res.setHeader("Access-Control-Allow-Origin", "*");
+  res.setHeader("Access-Control-Allow-Methods", "GET, OPTIONS");
   res.setHeader("Content-Type", "application/json; charset=utf-8");
   if (cacheSeconds > 0) {
     res.setHeader("Cache-Control", `public, max-age=${cacheSeconds}, s-maxage=${cacheSeconds}`);
@@ -173,6 +189,12 @@ function sendJson(res, status, payload, cacheSeconds = 0) {
 }
 
 module.exports = async function handler(req, res) {
+  if (req.method === "OPTIONS") {
+    res.statusCode = 204;
+    res.setHeader("Access-Control-Allow-Origin", "*");
+    res.setHeader("Access-Control-Allow-Methods", "GET, OPTIONS");
+    return res.end();
+  }
   if (req.method !== "GET") {
     return sendJson(res, 405, { found: false, error: "method_not_allowed" });
   }

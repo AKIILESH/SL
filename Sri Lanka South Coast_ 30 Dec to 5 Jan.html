@@ -373,7 +373,7 @@ return{place:cleaned,location:inferLocation(full,day),cat:cat}}
 function fetchPlaceImage(place,location){
 var key=place.toLowerCase()+"|"+location.toLowerCase();
 if(placeCache.has(key))return placeCache.get(key);
-var p=fetch("/api/place-image?place="+encodeURIComponent(place)+"&location="+encodeURIComponent(location))
+var p=fetch("/api/place-image?v=2&place="+encodeURIComponent(place)+"&location="+encodeURIComponent(location))
 .then(function(res){return res.ok?res.json():{found:false}})
 .catch(function(){return{found:false}});
 placeCache.set(key,p);
@@ -384,6 +384,7 @@ document.getElementById("modalClose").onclick=closePlaceModal;
 modal.onclick=function(e){if(e.target===modal)closePlaceModal()};
 document.addEventListener("keydown",function(e){if(e.key==="Escape"&&!modal.hidden)closePlaceModal()});
 function openPlaceModal(data){
+mImg.referrerPolicy="no-referrer";
 mImg.src=data.photoUrl;
 mImg.alt=data.placeName||"Place photo";
 mTitle.textContent=data.placeName||"";
@@ -406,6 +407,7 @@ btn.type="button";btn.className="place-btn";
 btn.setAttribute("aria-label","View larger photo of "+data.placeName);
 btn.title=data.placeName+(data.attributions&&data.attributions[0]?" — Photo: "+data.attributions[0].displayName:"");
 var img=document.createElement("img");
+img.referrerPolicy="no-referrer";
 img.src=data.photoUrl;img.alt=data.placeName;img.loading="lazy";img.decoding="async";
 img.onerror=function(){slot.innerHTML='<div class="place-fb" title="'+esc(place)+'">'+fallbackSvg(cat)+"</div>"};
 btn.appendChild(img);
