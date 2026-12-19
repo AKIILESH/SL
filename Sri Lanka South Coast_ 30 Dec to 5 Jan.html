@@ -40,20 +40,31 @@ li:first-child{border-top:0}
 .place-btn{display:block;width:100%;height:100%;padding:0;border:0;background:none;cursor:pointer;position:relative}
 .place-btn img{width:100%;height:100%;object-fit:cover;display:block;transition:transform .2s ease}
 .place-btn:hover img{transform:scale(1.05)}
-.place-fb{width:100%;height:100%;display:flex;align-items:center;justify-content:center;color:var(--accent);background:var(--bg)}
+.place-fb{width:100%;height:100%;display:flex;align-items:center;justify-content:center;color:var(--accent);background:var(--bg);border:0;padding:0;cursor:pointer}
 .place-fb svg{width:28px;height:28px;opacity:.85}
-.place-attr{font-size:11.5px;color:var(--mute);margin-top:6px}
+.place-attr{font-size:12px;color:var(--mute);margin-top:6px;line-height:1.45}
 .place-attr a{color:var(--accent);text-decoration:none}
 .place-attr a:hover{text-decoration:underline}
 .modal{position:fixed;inset:0;z-index:50;background:rgba(6,16,20,.78);backdrop-filter:blur(4px);display:flex;align-items:center;justify-content:center;padding:18px}
 .modal[hidden]{display:none}
-.modal-card{background:var(--card);border:1px solid var(--line);border-radius:16px;max-width:540px;width:100%;overflow:hidden;box-shadow:0 20px 50px rgba(0,0,0,.35)}
+.modal-card{background:var(--card);border:1px solid var(--line);border-radius:16px;max-width:540px;width:100%;max-height:90vh;overflow-y:auto;box-shadow:0 20px 50px rgba(0,0,0,.35)}
 .modal-media{position:relative;background:var(--bg)}
-.modal-media img{width:100%;max-height:65vh;object-fit:cover;display:block}
+.modal-media img{width:100%;max-height:55vh;object-fit:cover;display:block}
+.modal-media img[hidden]{display:none}
 .modal-close{position:absolute;top:10px;right:10px;width:32px;height:32px;border-radius:999px;border:1px solid rgba(255,255,255,.3);background:rgba(10,20,24,.7);color:#ffffff;font:700 18px/1 Figtree,sans-serif;cursor:pointer;display:flex;align-items:center;justify-content:center}
 .modal-body{padding:14px 16px}
 .modal-body h3{font:700 18px/1.25 "Bricolage Grotesque",sans-serif;margin:0 0 4px}
 .modal-body p{margin:0;color:var(--mute);font-size:13.5px}
+.modal-actions{display:flex;flex-wrap:wrap;gap:8px;margin-top:10px}
+.replace-box{margin-top:12px;padding-top:12px;border-top:1px solid var(--line)}
+.replace-box[hidden]{display:none}
+.replace-row{display:flex;gap:6px;margin-bottom:8px}
+.replace-row input{flex:1;min-width:0;border:1px solid var(--line);background:var(--bg);color:var(--ink);font:500 13px Figtree,sans-serif;padding:7px 10px;border-radius:9px}
+.replace-row button{border:0;background:var(--accent);color:var(--accent-ink);font:600 12.5px Figtree,sans-serif;padding:7px 12px;border-radius:9px;cursor:pointer;white-space:nowrap}
+.search-grid{display:grid;grid-template-columns:repeat(3,1fr);gap:8px;margin-top:8px}
+.search-pick{border:1px solid var(--line);background:var(--bg);border-radius:10px;padding:0;overflow:hidden;cursor:pointer;text-align:left}
+.search-pick img{width:100%;height:76px;object-fit:cover;display:block}
+.search-pick span{display:block;padding:4px 6px;font:500 10.5px/1.2 Figtree,sans-serif;color:var(--mute);white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
 .outfit{background:var(--sunbg);border-radius:12px;padding:12px 14px;margin:12px 0 8px}
 .outfit-title{font:700 13px "Bricolage Grotesque",sans-serif;color:var(--sun);text-transform:uppercase;letter-spacing:.04em;margin-bottom:10px}
 .outfit-grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(148px,1fr));gap:10px}
@@ -105,7 +116,20 @@ li:first-child{border-top:0}
 <div class="modal" id="placeModal" hidden role="dialog" aria-modal="true" aria-labelledby="modalTitle">
 <div class="modal-card">
 <div class="modal-media"><img id="modalImg" alt=""><button type="button" class="modal-close" id="modalClose" aria-label="Close preview">&times;</button></div>
-<div class="modal-body"><h3 id="modalTitle"></h3><p id="modalAddr"></p><div class="place-attr" id="modalAttr"></div></div>
+<div class="modal-body">
+<h3 id="modalTitle"></h3>
+<p id="modalAddr"></p>
+<div class="place-attr" id="modalAttr"></div>
+<div class="modal-actions">
+<button type="button" class="reset-btn" id="toggleReplaceBtn">Replace photo</button>
+<button type="button" class="reset-btn" id="resetPhotoBtn" hidden>Reset to auto</button>
+</div>
+<div class="replace-box" id="replaceBox" hidden>
+<form class="replace-row" id="commonsSearchForm"><input type="text" id="commonsSearchInput" placeholder="Search Wikimedia Commons (e.g. Galle Fort)"><button type="submit">Search</button></form>
+<div class="search-grid" id="commonsResults"></div>
+<form class="replace-row" id="customUrlForm" style="margin-top:10px"><input type="url" id="customUrlInput" placeholder="Or paste image URL (https://...)"><button type="submit">Use URL</button></form>
+</div>
+</div>
 </div>
 </div>
 <script>
@@ -320,7 +344,9 @@ var cur=0,STORE="sl_wardrobe_v1";
 function esc(s){return String(s).replace(/&/g,"&amp;").replace(/</g,"&lt;").replace(/"/g,"&quot;")}
 function loadPack(){try{return JSON.parse(localStorage.getItem(STORE)||"{}")}catch(e){return{}}}
 function savePack(m){try{localStorage.setItem(STORE,JSON.stringify(m))}catch(e){}}
-var placeCache=new Map();
+var placeCache=new Map(),IMG_CACHE_KEY="sl_commons_v1",CUSTOM_IMG_KEY="sl_custom_imgs_v1",IMG_TTL=86400000;
+function loadImgStore(key){try{return JSON.parse(localStorage.getItem(key)||"{}")}catch(e){return{}}}
+function saveImgStore(key,obj){try{localStorage.setItem(key,JSON.stringify(obj))}catch(e){}}
 function fallbackSvg(cat){
 var s='fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"';
 if(cat==="airport")return '<svg viewBox="0 0 24 24" aria-hidden="true"><path d="M17.8 19.2 16 11l3.5-3.5C21 6 21.5 4 21 3c-1-.5-3 0-4.5 1.5L13 8 4.8 6.2c-.5-.1-.9.1-1.1.5l-.3.5c-.2.5-.1 1 .3 1.3L9 12l-2 3H4l-1 1 3 2 2 3 1-1v-3l3-2 3.5 5.3c.3.4.8.5 1.3.3l.5-.2c.4-.3.6-.7.5-1.2z" '+s+'/></svg>';
@@ -355,6 +381,9 @@ if(low.indexOf("galle fort")!==-1||/lunch in galle|leave for galle/i.test(title)
 if(low.indexOf("chill vibes hostel")!==-1)return{place:"Chill Vibes Hostel",location:"Hiriketiya, Dickwella, Sri Lanka",cat:"hotel"};
 if(/casino night/i.test(title))return null;
 if(/\bthe bay\b|bay sunset/i.test(tlow))return{place:"Hiriketiya Beach",location:"Hiriketiya, Dickwella, Sri Lanka",cat:/surf/i.test(title)?"surf":"beach"};
+if(title.indexOf(",")!==-1){
+var parts=title.split(","),p0=parts[0].trim(),loc0=parts.slice(1).join(",").trim();
+if(p0)return{place:p0,location:loc0||inferLocation(full,day),cat:/beach/i.test(full)?"beach":(/surf/i.test(full)?"surf":(/restaurant|cafe|roti|shop|dinner|lunch/i.test(full)?"restaurant":(/hotel|hostel|villa/i.test(full)?"hotel":"landmark")))}}
 var cleaned=title
 .replace(/^(be at|arrive at|check in at|check out from|check out & leave for|head to|dinner and party at|saturday night party at|chill & lunch at|chill at|brunch at|dinner at|dinner in|lunch in|lunch at|sauna at)\s+/i,"")
 .trim();
@@ -373,45 +402,135 @@ return{place:cleaned,location:inferLocation(full,day),cat:cat}}
 function fetchPlaceImage(place,location){
 var key=place.toLowerCase()+"|"+location.toLowerCase();
 if(placeCache.has(key))return placeCache.get(key);
+var store=loadImgStore(IMG_CACHE_KEY),entry=store[key];
+if(entry&&entry.ts&&(Date.now()-entry.ts)<IMG_TTL){
+var cachedP=Promise.resolve(entry.data);
+placeCache.set(key,cachedP);
+return cachedP}
 var p=fetch("/api/place-image?place="+encodeURIComponent(place)+"&location="+encodeURIComponent(location))
 .then(function(res){return res.ok?res.json():{found:false}})
+.then(function(data){
+if(data&&!data.transient&&data.reason!=="rate_limited"&&data.reason!=="upstream_error"){
+var s=loadImgStore(IMG_CACHE_KEY);s[key]={ts:Date.now(),data:data};saveImgStore(IMG_CACHE_KEY,s)}
+return data})
 .catch(function(){return{found:false}});
 placeCache.set(key,p);
 return p}
 var modal=document.getElementById("placeModal"),mImg=document.getElementById("modalImg"),mTitle=document.getElementById("modalTitle"),mAddr=document.getElementById("modalAddr"),mAttr=document.getElementById("modalAttr");
-function closePlaceModal(){modal.hidden=true;mImg.removeAttribute("src")}
+var replaceBox=document.getElementById("replaceBox"),toggleReplaceBtn=document.getElementById("toggleReplaceBtn"),resetPhotoBtn=document.getElementById("resetPhotoBtn");
+var commonsInput=document.getElementById("commonsSearchInput"),commonsResults=document.getElementById("commonsResults"),customUrlInput=document.getElementById("customUrlInput");
+var activeModalCtx=null;
+function closePlaceModal(){modal.hidden=true;mImg.removeAttribute("src");replaceBox.hidden=true;commonsResults.innerHTML="";activeModalCtx=null}
 document.getElementById("modalClose").onclick=closePlaceModal;
 modal.onclick=function(e){if(e.target===modal)closePlaceModal()};
 document.addEventListener("keydown",function(e){if(e.key==="Escape"&&!modal.hidden)closePlaceModal()});
-function openPlaceModal(data){
-mImg.src=data.photoUrl;
-mImg.alt=data.placeName||"Place photo";
-mTitle.textContent=data.placeName||"";
-mAddr.textContent=data.formattedAddress||"";
-if(data.attributions&&data.attributions.length){
-mAttr.innerHTML="Photo by "+data.attributions.map(function(a){
-return '<a href="'+esc(a.uri)+'" target="_blank" rel="noopener noreferrer">'+esc(a.displayName)+"</a>"}).join(", ")+" &middot; Google Maps"}
-else{mAttr.textContent="Photo via Google Maps"}
+toggleReplaceBtn.onclick=function(){
+replaceBox.hidden=!replaceBox.hidden;
+if(!replaceBox.hidden&&activeModalCtx){
+commonsInput.value=activeModalCtx.place+" "+activeModalCtx.loc.split(",")[0];
+commonsInput.focus()}};
+resetPhotoBtn.onclick=function(){
+if(!activeModalCtx)return;
+var custom=loadImgStore(CUSTOM_IMG_KEY);
+delete custom[activeModalCtx.slotKey];
+saveImgStore(CUSTOM_IMG_KEY,custom);
+renderSlotImage(activeModalCtx.slot,activeModalCtx.slotKey,activeModalCtx.place,activeModalCtx.loc,activeModalCtx.cat,true);
+closePlaceModal()};
+document.getElementById("commonsSearchForm").onsubmit=function(e){
+e.preventDefault();
+var q=commonsInput.value.trim();if(!q)return;
+commonsResults.innerHTML='<span class="d" style="grid-column:1/-1">Searching Wikimedia Commons...</span>';
+fetch("/api/place-image?search="+encodeURIComponent(q))
+.then(function(r){return r.ok?r.json():{found:false,results:[]}})
+.then(function(d){
+var list=(d&&d.results)||[];
+if(!list.length){commonsResults.innerHTML='<span class="d" style="grid-column:1/-1">No verified Wikimedia photos found for that query. Try a broader area name.</span>';return}
+commonsResults.innerHTML="";
+list.forEach(function(item){
+var b=document.createElement("button");b.type="button";b.className="search-pick";
+b.title=item.title+" ("+item.licenseName+")";
+b.innerHTML='<img src="'+esc(item.thumbUrl)+'" alt="'+esc(item.title)+'" loading="lazy"><span>'+esc(item.title)+'</span>';
+b.onclick=function(){
+if(!activeModalCtx)return;
+var override=Object.assign({found:true,manual:true},item);
+var custom=loadImgStore(CUSTOM_IMG_KEY);
+custom[activeModalCtx.slotKey]=override;
+saveImgStore(CUSTOM_IMG_KEY,custom);
+applySlotData(activeModalCtx.slot,activeModalCtx.slotKey,activeModalCtx.place,activeModalCtx.loc,activeModalCtx.cat,override);
+openPlaceModal(activeModalCtx.slot,activeModalCtx.slotKey,activeModalCtx.place,activeModalCtx.loc,activeModalCtx.cat,override)};
+commonsResults.appendChild(b)})})
+.catch(function(){commonsResults.innerHTML='<span class="d" style="grid-column:1/-1">Search failed. Check connection and try again.</span>'})};
+document.getElementById("customUrlForm").onsubmit=function(e){
+e.preventDefault();
+var u=customUrlInput.value.trim();
+if(!u||!activeModalCtx)return;
+var override={found:true,manual:true,thumbUrl:u,originalUrl:u,title:activeModalCtx.place,description:"Custom image selected by user",author:"User provided",licenseName:"Custom URL",licenseUrl:u,commonsUrl:""};
+var custom=loadImgStore(CUSTOM_IMG_KEY);
+custom[activeModalCtx.slotKey]=override;
+saveImgStore(CUSTOM_IMG_KEY,custom);
+applySlotData(activeModalCtx.slot,activeModalCtx.slotKey,activeModalCtx.place,activeModalCtx.loc,activeModalCtx.cat,override);
+customUrlInput.value="";
+openPlaceModal(activeModalCtx.slot,activeModalCtx.slotKey,activeModalCtx.place,activeModalCtx.loc,activeModalCtx.cat,override)};
+function openPlaceModal(slot,slotKey,place,loc,cat,data){
+activeModalCtx={slot:slot,slotKey:slotKey,place:place,loc:loc,cat:cat,data:data};
+var custom=loadImgStore(CUSTOM_IMG_KEY);
+resetPhotoBtn.hidden=!custom[slotKey];
+replaceBox.hidden=true;commonsResults.innerHTML="";
+mTitle.textContent=place;
+if(data&&data.found&&data.thumbUrl){
+mImg.hidden=false;
+mImg.src=data.thumbUrl;
+mImg.alt=data.title||place;
+mAddr.textContent=data.description||loc;
+var parts=[];
+if(data.author)parts.push("Photo: "+esc(data.author));
+if(data.licenseName){
+parts.push(data.licenseUrl?'Licence: <a href="'+esc(data.licenseUrl)+'" target="_blank" rel="noopener noreferrer">'+esc(data.licenseName)+"</a>":"Licence: "+esc(data.licenseName))}
+if(data.commonsUrl)parts.push('<a href="'+esc(data.commonsUrl)+'" target="_blank" rel="noopener noreferrer">Wikimedia Commons</a>');
+if(data.originalUrl&&data.originalUrl!==data.commonsUrl)parts.push('<a href="'+esc(data.originalUrl)+'" target="_blank" rel="noopener noreferrer">Original</a>');
+mAttr.innerHTML=parts.join(" &middot; ")}
+else{
+mImg.hidden=true;mImg.removeAttribute("src");
+mAddr.textContent=loc+" — No verified Wikimedia Commons photo matched.";
+mAttr.textContent="Use Replace photo below to search Wikimedia Commons or set a custom image.";
+replaceBox.hidden=false;
+commonsInput.value=place+" "+loc.split(",")[0]}
 modal.hidden=false}
-function hydrateDayImages(dayIdx){
-var sec=document.getElementById("day"+dayIdx);if(!sec)return;
-sec.querySelectorAll(".place-slot[data-place]").forEach(function(slot){
-if(slot.dataset.loaded)return;
-slot.dataset.loaded="1";
-var place=slot.dataset.place,loc=slot.dataset.loc,cat=slot.dataset.cat;
-fetchPlaceImage(place,loc).then(function(data){
-if(data&&data.found&&data.photoUrl){
+function applySlotData(slot,slotKey,place,loc,cat,data){
+if(data&&data.found&&data.thumbUrl){
 var btn=document.createElement("button");
 btn.type="button";btn.className="place-btn";
-btn.setAttribute("aria-label","View larger photo of "+data.placeName);
-btn.title=data.placeName+(data.attributions&&data.attributions[0]?" — Photo: "+data.attributions[0].displayName:"");
+btn.setAttribute("aria-label","View larger photo of "+place);
+btn.title=(data.title||place)+(data.author?" — "+data.author:"")+(data.licenseName?" ("+data.licenseName+")":"");
 var img=document.createElement("img");
-img.src=data.photoUrl;img.alt=data.placeName;img.loading="lazy";img.decoding="async";
-img.onerror=function(){slot.innerHTML='<div class="place-fb" title="'+esc(place)+'">'+fallbackSvg(cat)+"</div>"};
+img.src=data.thumbUrl;img.alt=place;img.loading="lazy";img.decoding="async";
+img.onerror=function(){applySlotData(slot,slotKey,place,loc,cat,{found:false})};
 btn.appendChild(img);
-btn.onclick=function(){openPlaceModal(data)};
+btn.onclick=function(){openPlaceModal(slot,slotKey,place,loc,cat,data)};
 slot.innerHTML="";slot.appendChild(btn)}
-else{slot.innerHTML='<div class="place-fb" title="'+esc(place)+'">'+fallbackSvg(cat)+"</div>"}})})}
+else{
+var fb=document.createElement("button");
+fb.type="button";fb.className="place-fb";
+fb.title=place+" (click to set photo)";
+fb.setAttribute("aria-label","Set photo for "+place);
+fb.innerHTML=fallbackSvg(cat);
+fb.onclick=function(){openPlaceModal(slot,slotKey,place,loc,cat,data||{found:false})};
+slot.innerHTML="";slot.appendChild(fb)}}
+function renderSlotImage(slot,slotKey,place,loc,cat,forceAuto){
+if(!forceAuto){
+var custom=loadImgStore(CUSTOM_IMG_KEY);
+if(custom[slotKey]){applySlotData(slot,slotKey,place,loc,cat,custom[slotKey]);return Promise.resolve()}}
+return fetchPlaceImage(place,loc).then(function(data){
+applySlotData(slot,slotKey,place,loc,cat,data)})}
+function hydrateDayImages(dayIdx){
+var sec=document.getElementById("day"+dayIdx);if(!sec)return;
+var slots=Array.prototype.slice.call(sec.querySelectorAll(".place-slot[data-place]"));
+var chain=Promise.resolve();
+slots.forEach(function(slot){
+if(slot.dataset.loaded)return;
+slot.dataset.loaded="1";
+var place=slot.dataset.place,loc=slot.dataset.loc,cat=slot.dataset.cat,sk=slot.dataset.key;
+chain=chain.then(function(){return renderSlotImage(slot,sk,place,loc,cat,false)})})}
 D.forEach(function(x,k){
 var c=document.createElement("button");c.className="chip";c.type="button";c.dataset.key=String(k);
 c.innerHTML="<b>"+esc(x.s)+"</b>"+esc(x.d.split(" ")[0]);
@@ -419,10 +538,11 @@ c.onclick=function(){cur=k;render();window.scrollTo({top:0})};
 chips.appendChild(c);
 var s=document.createElement("section");s.className="day";s.id="day"+k;
 var h=(x.tag?'<span class="tag">'+esc(x.tag)+'</span>':'')+"<ul>";
-x.i.forEach(function(r){
+x.i.forEach(function(r,ri){
 var info=extractPlaceInfo(r,x);
 if(info){
-h+='<li class="has-place"><span class="t">'+r[0]+'</span><span><span class="n">'+esc(r[1])+'</span><br><span class="d">'+esc(r[2])+'</span></span><div class="place-slot" data-place="'+esc(info.place)+'" data-loc="'+esc(info.location)+'" data-cat="'+esc(info.cat)+'"><div class="place-skel" aria-hidden="true"></div></div></li>'}
+var sk=k+":"+ri;
+h+='<li class="has-place"><span class="t">'+r[0]+'</span><span><span class="n">'+esc(r[1])+'</span><br><span class="d">'+esc(r[2])+'</span></span><div class="place-slot" data-key="'+sk+'" data-place="'+esc(info.place)+'" data-loc="'+esc(info.location)+'" data-cat="'+esc(info.cat)+'"><div class="place-skel" aria-hidden="true"></div></div></li>'}
 else{
 h+='<li><span class="t">'+r[0]+'</span><span><span class="n">'+esc(r[1])+'</span><br><span class="d">'+esc(r[2])+'</span></span></li>'}});
 h+="</ul>";
