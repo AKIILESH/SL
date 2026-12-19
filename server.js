@@ -65,5 +65,6 @@ const server = http.createServer(async (req, res) => {
 });
 
 server.listen(PORT, () => {
-  console.log(`Server listening on http://localhost:${PORT} (Wikimedia Commons image API ready)`);
+  const hasKey = Boolean(process.env.GOOGLE_PLACES_API_KEY && process.env.GOOGLE_PLACES_API_KEY !== "your_google_places_api_key_here");
+  console.log(`Server listening on http://localhost:${PORT} (Places API key ${hasKey ? "configured" : "not configured — using fallback visuals"})`);
 });
