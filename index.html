@@ -95,7 +95,7 @@ var D=[
 ["12:45","Leave for Ahangama in a 6+ seater van","Take the Southern Expressway, with one short rest-stop break around 14:15 for a snack and toilets."],
 ["15:45","Arrive at Kai Ahangama","Luggage stays in the van."],
 ["17:15","Pool, drinks and sunset","Right at the beachfront. Sunset is around 18:00."],
-["18:15","Check in at Dreamscape Villa","Freshen up, rest."],
+["18:15","Check in at Absolute Breeze by Cherins","Freshen up, rest."],
 ["19:30","Head to The Doctor's House","A short tuk-tuk ride."],
 ["20:00","Dinner and party at The Doctor's House","Wood-fired pizza dinner, then DJs and music (6 pm to midnight on Wednesdays, and Dec 30 is a Wednesday)."]]},
 {d:"Thu 31 Dec",s:"31 Dec",w:"Madiha to Ahangama (placeholder)",t:"New Year’s Eve",tag:"NYE",o:[
@@ -111,7 +111,7 @@ var D=[
 ["13:00 Smoke & Bitters",["butterCamp","oliveShorts","brownSandals"]],
 ["21:30 Secret Jungle Party",["blackTee","oliveShorts","whiteSneakers","spray"]]
 ],i:[
-["12:00","Check out from Dreamscape Villa","Pack up and head towards Hiriketiya."],
+["12:00","Check out from Absolute Breeze by Cherins","Pack up and head towards Hiriketiya."],
 ["13:00","Brunch at Smoke & Bitters","Pehembiya Beach (Dickwella / Hiriketiya). Asia’s 50 Best Bars cocktail bar and smokehouse. Pre-book a table for five."],
 ["15:30","Check in at Chill Vibes Hostel","Your base for Jan 1, 2 and 3."],
 ["17:45","Bay sunset","Drinks on the sand."],
@@ -181,7 +181,7 @@ var W=[
 {g:"Inners, Socks & Sleepwear",items:[
 ["w22","Breathable underwear / boxers","Quick-dry or cotton — 1 per day plus spare after Ember & Ice sauna, snorkelling & surf.","",8],
 ["w23","No-show / ankle socks","For white sneakers on flights, Secret Jungle Party, Galle Fort & Colombo casino.","",5],
-["w24","Sleepwear — 1 sleep shorts + 1 loose sleep tee","Comfortable AC sleepwear for Dreamscape Villa & Chill Vibes Hostel.","",2]
+["w24","Sleepwear — 1 sleep shorts + 1 loose sleep tee","Comfortable AC sleepwear for Absolute Breeze by Cherins & Chill Vibes Hostel.","",2]
 ]},
 {g:"Beach, Surf & Hostel",items:[
 ["w13","Towels — 1 bath towel + 2 quick-dry beach towels","Keep your clean shower towel separate from sandy surf, Turtle Point & Ember & Ice towels.","",3],
@@ -361,10 +361,10 @@ g.items.forEach(function(it){var q=it[4]||1;gTot+=q;if(st.packed[it[0]])gDone+=q
 var ge=document.getElementById("gcnt"+gi);if(ge)ge.textContent=gDone+" / "+gTot+" items"})}
 main.appendChild(ws);
 renderWardrobe();
-var SPENT_STORE="sl_spent_v2",GROUP_SIZE=5;
+var SPENT_STORE="sl_spent_v3",GROUP_SIZE=5;
 var DEFAULT_SPENT=[
 {id:"s1",name:"Flights (Chennai ↔ Colombo)",amt:29680,mode:"pp",note:"Round-trip flights (30 Dec – 5 Jan)"},
-{id:"s3",name:"Dreamscape Villa (2 nights)",amt:9820,mode:"grp",note:"First two nights (30 & 31 Dec) for 5 travellers (₹1,964 / person)"},
+{id:"s3",name:"Absolute Breeze by Cherins (2 nights)",amt:9820,mode:"grp",note:"First two nights (30 & 31 Dec) for 5 travellers (₹1,964 / person)"},
 {id:"s2",name:"Chill Vibes Hostel (3 nights)",amt:5580,mode:"pp",note:"₹1,860 / night / person × 3 nights (1, 2, 3 Jan)"}
 ];
 function loadSpent(){try{var raw=localStorage.getItem(SPENT_STORE);return raw?JSON.parse(raw):DEFAULT_SPENT.slice()}catch(e){return DEFAULT_SPENT.slice()}}
@@ -391,7 +391,7 @@ var modeLabel=(it.mode==="grp")?"Group total (÷"+GROUP_SIZE+")":"Per person";
 h+='<div class="spent-row"><div><span class="n">'+esc(it.name)+'</span><span class="badge">'+modeLabel+'</span><br><span class="d">'+esc(it.note||"")+'</span></div>';
 h+='<div class="spent-amt"><b>'+fmtINR(pp)+' / person</b><small>'+fmtINR(grp)+' group</small>';
 h+='<div class="spent-actions"><button type="button" class="mini-btn" data-toggle="'+idx+'">Switch to '+(it.mode==="grp"?"per person":"group ÷"+GROUP_SIZE)+'</button><button type="button" class="mini-btn" data-del="'+idx+'">Remove</button></div></div></div>'});
-h+='<form class="spent-form" id="spentForm"><input type="text" id="spName" placeholder="Expense (e.g. Dreamscape Villa)" required><input type="number" id="spAmt" placeholder="Amount (₹)" min="1" step="any" required><select id="spMode"><option value="pp">Per person</option><option value="grp">Group total (÷'+GROUP_SIZE+')</option></select><button type="submit">Add</button></form>';
+h+='<form class="spent-form" id="spentForm"><input type="text" id="spName" placeholder="Expense (e.g. Colombo Hotel)" required><input type="number" id="spAmt" placeholder="Amount (₹)" min="1" step="any" required><select id="spMode"><option value="pp">Per person</option><option value="grp">Group total (÷'+GROUP_SIZE+')</option></select><button type="submit">Add</button></form>';
 ss.innerHTML=h;
 ss.querySelectorAll("[data-toggle]").forEach(function(b){
 b.onclick=function(){var a=loadSpent(),i=+b.dataset.toggle;a[i].mode=(a[i].mode==="grp")?"pp":"grp";saveSpent(a);renderSpent()}});
