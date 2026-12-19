@@ -44,15 +44,21 @@ li:first-child{border-top:0}
 .when-day{padding:14px 0;border-top:1px solid var(--line)}
 .when-day:first-of-type{border-top:0}
 .when-day h3{font:700 17px "Bricolage Grotesque",sans-serif;margin:0 0 10px;color:var(--accent)}
-.pack-head{display:flex;justify-content:space-between;align-items:center;gap:12px;padding-bottom:10px;border-bottom:1px solid var(--line)}
+.pack-head{display:flex;justify-content:space-between;align-items:center;gap:12px;padding-bottom:10px}
 .pack-head h2{font:700 20px/1.2 "Bricolage Grotesque",Georgia,serif;margin:0}
 .pack-meta{display:flex;align-items:center;gap:10px;font-size:13.5px;color:var(--mute)}
 .reset-btn{border:1px solid var(--line);background:var(--bg);color:var(--ink);font:500 12.5px Figtree,sans-serif;padding:4px 10px;border-radius:999px;cursor:pointer}
-.pack-group h3{font:700 15px "Bricolage Grotesque",sans-serif;margin:16px 0 6px;color:var(--accent)}
+.pack-stats{display:grid;grid-template-columns:repeat(3,1fr);gap:8px;padding:10px 0 12px;border-top:1px solid var(--line);border-bottom:1px solid var(--line)}
+.pack-stat{background:var(--bg);border:1px solid var(--line);border-radius:10px;padding:8px 10px;text-align:center}
+.pack-stat b{display:block;font:700 18px/1.1 "Bricolage Grotesque",sans-serif;color:var(--accent)}
+.pack-stat span{font:500 11.5px Figtree,sans-serif;color:var(--mute)}
+.pack-group h3{display:flex;justify-content:space-between;align-items:baseline;font:700 15px "Bricolage Grotesque",sans-serif;margin:16px 0 6px;color:var(--accent)}
+.pack-group h3 span{font:600 12px Figtree,sans-serif;color:var(--mute)}
 .pack-item{display:flex;align-items:flex-start;gap:10px;padding:9px 0;border-top:1px solid var(--line);cursor:pointer}
 .pack-item:first-of-type{border-top:0}
 .pack-item input{margin-top:3px;width:16px;height:16px;accent-color:var(--accent);flex:0 0 auto;cursor:pointer}
 .pack-item input:checked+span .n{text-decoration:line-through;color:var(--mute)}
+.qty{display:inline-block;background:var(--bg);border:1px solid var(--line);color:var(--accent);font:700 11.5px Figtree,sans-serif;padding:1px 6px;border-radius:6px;margin-right:6px;font-variant-numeric:tabular-nums}
 .badge{display:inline-block;background:var(--sunbg);color:var(--sun);font:600 11px Figtree,sans-serif;padding:2px 7px;border-radius:999px;margin-left:6px;vertical-align:middle}
 @media (max-width:420px){li{grid-template-columns:auto 1fr;gap:10px}.outfit-grid{grid-template-columns:repeat(auto-fill,minmax(136px,1fr))}}
 @media (prefers-reduced-motion:reduce){*{scroll-behavior:auto!important}}
@@ -145,50 +151,50 @@ var D=[
 ];
 var W=[
 {g:"Bottoms",items:[
-["w1","White cotton pants","Anchor piece for NYE night or Colombo casino (keep clean for evenings).","Owned"],
-["w2","Black chinos","High-contrast with white, butter-yellow & sky-blue tops; ideal for Colombo casino & flights.","Owned"],
-["w3","2× Casual chino / linen shorts — Sand (Khaki) & Olive Green","Neutral base that pairs cleanly with every tee and camp-collar shirt.",""],
-["w4","2× Swim trunks — Sage-Teal Tropical Print & Solid Navy/Black","Sage-teal print doubles as day shorts (Kai, La Playa, Cocosa); solid Navy/Black as dry backup.",""]
+["w1","White cotton pants","Anchor piece for NYE night or Colombo casino (keep clean for evenings).","Owned",1],
+["w2","Black chinos","High-contrast with white, butter-yellow & sky-blue tops; ideal for Colombo casino & flights.","Owned",1],
+["w3","Casual chino / linen shorts — Sand (Khaki) & Olive Green","Neutral base that pairs cleanly with every tee and camp-collar shirt.","",2],
+["w4","Swim trunks — Sage-Teal Tropical Print & Solid Navy/Black","Sage-teal print doubles as day shorts (Kai, La Playa, Cocosa); solid Navy/Black as dry backup.","",2]
 ]},
 {g:"Tops",items:[
-["w5","2× Short-sleeve camp-collar shirts — Butter Yellow & Olive/Cream Topo Print","Butter yellow pops with Olive shorts & Black chinos; Olive Topo pairs with White pants & Sand shorts.",""],
-["w6","1× Crisp collared shirt or smart polo — Sky Blue or Crisp White","Sharp contrast with Black chinos (and clean with White cotton pants) for Colombo casino entry.",""],
-["w7","4× Breathable tees / tanks — Black, Oatmeal (Ecru), Olive & White","Black/charcoal for Secret Jungle Party; light neutrals for daytime heat.",""],
-["w8","1× Light long-sleeve linen overshirt — Sand (Beige) or Light Chambray","Sun cover-up after surf + clean layering piece for flights and heavy casino AC.",""],
-["w9","1× UV surf rash guard (UPF 50+) — Black or Navy","Hides surf wax/salt stains and protects shoulders during 7 AM water sessions.",""]
+["w5","Short-sleeve camp-collar shirts — Butter Yellow & Olive/Cream Topo Print","Butter yellow pops with Olive shorts & Black chinos; Olive Topo pairs with White pants & Sand shorts.","",2],
+["w6","Crisp collared shirt or smart polo — Sky Blue or Crisp White","Sharp contrast with Black chinos (and clean with White cotton pants) for Colombo casino entry.","",1],
+["w7","Breathable tees / tanks — Black, Oatmeal (Ecru), Olive & White","Black/charcoal for Secret Jungle Party; light neutrals for daytime heat.","",4],
+["w8","Light long-sleeve linen overshirt — Sand (Beige) or Light Chambray","Sun cover-up after surf + clean layering piece for flights and heavy casino AC.","",1],
+["w9","UV surf rash guard (UPF 50+) — Black or Navy","Hides surf wax/salt stains and protects shoulders during 7 AM water sessions.","",1]
 ]},
 {g:"Footwear",items:[
-["w10","1× Waterproof slides or flip-flops — Matte Black or Tan","Matches all swimwear and shorts for beach, pool, hostel & Ember & Ice.",""],
-["w11","1× Minimalist sneakers or loafers — White/Off-White Sneakers or Tan Loafers","White sneakers pair with everything (including white pants & chinos); required for casino & jungle party.",""],
-["w12","1× Leather sandals (optional) — Cognac / Dark Brown","Dressed-up coastal upgrade for white cotton pants on NYE or Galle Fort.",""]
+["w10","Waterproof slides or flip-flops — Matte Black or Tan","Matches all swimwear and shorts for beach, pool, hostel & Ember & Ice.","",1],
+["w11","Minimalist sneakers or loafers — White/Off-White Sneakers or Tan Loafers","White sneakers pair with everything (including white pants & chinos); required for casino & jungle party.","",1],
+["w12","Leather sandals (optional) — Cognac / Dark Brown","Dressed-up coastal upgrade for white cotton pants on NYE or Galle Fort.","",1]
 ]},
 {g:"Inners, Socks & Sleepwear",items:[
-["w22","8–9× Breathable underwear / boxers","Quick-dry or cotton — 1 per day plus spares after Ember & Ice sauna, snorkelling & surf.",""],
-["w23","4–5× No-show / ankle socks","For white sneakers on flights, Secret Jungle Party, Galle Fort & Colombo casino.",""],
-["w24","1–2× Sleep shorts & loose sleep tee","Comfortable AC sleepwear for Dreamscape Villa & Chill Vibes Hostel.",""]
+["w22","Breathable underwear / boxers","Quick-dry or cotton — 1 per day plus spare after Ember & Ice sauna, snorkelling & surf.","",8],
+["w23","No-show / ankle socks","For white sneakers on flights, Secret Jungle Party, Galle Fort & Colombo casino.","",5],
+["w24","Sleepwear — 1 sleep shorts + 1 loose sleep tee","Comfortable AC sleepwear for Dreamscape Villa & Chill Vibes Hostel.","",2]
 ]},
 {g:"Beach, Surf & Hostel",items:[
-["w13","1× Bath towel + 1–2× quick-dry beach towels","Keep your clean shower towel separate from sandy surf, Turtle Point & Ember & Ice towels.",""],
-["w14","Daypack / beach tote + waterproof pouch","Carry swimwear into Kai Ahangama (30 Dec) while main bags stay in the van; dry pouch for water days.",""],
-["w15","Sunglasses & cap / bucket hat — Tortoiseshell/Black frames; Sand or Olive hat","Strong UV protection (remove cap before entering Colombo casino).",""],
-["w25","Small padlock, earplugs & eye mask","Padlock for Chill Vibes Hostel locker; earplugs/mask for hostel sleep & early flights.",""],
-["w26","Reusable water bottle","Stay hydrated during 30°C beach days, surf sessions & expressway drives.",""]
+["w13","Towels — 1 bath towel + 2 quick-dry beach towels","Keep your clean shower towel separate from sandy surf, Turtle Point & Ember & Ice towels.","",3],
+["w14","Bags — 1 daypack/tote + 1 waterproof phone pouch","Carry swimwear into Kai Ahangama (30 Dec) while main bags stay in the van; dry pouch for water days.","",2],
+["w15","Sun gear — polarized sunglasses + sand/olive cap","Strong UV protection (remove cap before entering Colombo casino).","",2],
+["w25","Hostel sleep & locker kit — padlock, earplugs & eye mask","Padlock for Chill Vibes Hostel locker; earplugs/mask for hostel sleep & early flights.","",3],
+["w26","Reusable water bottle","Stay hydrated during 30°C beach days, surf sessions & expressway drives.","",1]
 ]},
 {g:"Toiletries & Grooming",items:[
-["w27","Toothbrush, toothpaste & deodorant + travel perfume","Essential daily basics plus a fresh scent for NYE, Smoke & Bitters & Colombo casino.",""],
-["w28","Shampoo, conditioner & body wash (travel size)","Saltwater and sun dry out hair and skin fast across 4 beach/surf days.",""],
-["w29","Face wash & light moisturizer","Daily cleanser + hydration after ocean water and AC rooms.",""],
-["w30","Razor / trimmer, comb & hair styling","Quick tidy-up before NYE dinner and Colombo casino night.",""],
-["w31","Wet wipes, pocket tissues & hand sanitizer","Clutch for the expressway rest stop, street food at Galle Face Green & Secret Jungle Party.",""],
-["w16","Reef-safe SPF 50+ sunscreen, SPF lip balm & aloe vera","Essential for 7 AM water sessions and dry-season UV.",""],
-["w17","Mosquito repellent (DEET / Picaridin)","Must-have for Secret Jungle Party & Smoke & Bitters coconut grove.",""],
-["w18","Anti-chafe balm, ORS electrolytes & basic meds","Surf chafe protection, hydration, motion sickness, band-aids & paracetamol.",""]
+["w27","Toothbrush, toothpaste, deodorant & travel perfume","Daily basics plus a fresh scent for NYE, Smoke & Bitters & Colombo casino.","",4],
+["w28","Shampoo, conditioner & body wash (travel size)","Saltwater and sun dry out hair and skin fast across 4 beach/surf days.","",3],
+["w29","Face wash & light moisturizer","Daily cleanser + hydration after ocean water and AC rooms.","",2],
+["w30","Razor / trimmer & comb","Quick tidy-up before NYE dinner and Colombo casino night.","",2],
+["w31","Wet wipes, pocket tissues & hand sanitizer","Clutch for the expressway rest stop, street food at Galle Face Green & Secret Jungle Party.","",3],
+["w16","Reef-safe SPF 50+ sunscreen, SPF lip balm & aloe vera","Essential for 7 AM water sessions and dry-season UV.","",3],
+["w17","Mosquito repellent (DEET / Picaridin)","Must-have for Secret Jungle Party & Smoke & Bitters coconut grove.","",1],
+["w18","Med & surf-care pouch (anti-chafe balm, ORS, band-aids, paracetamol)","Surf chafe protection, hydration, motion sickness & basic first aid.","",1]
 ]},
 {g:"Tech, Docs & Bags",items:[
-["w19","Original passport + printed ETA & hotel bookings","Needed for airport immigration and physical 21+ check at Colombo casinos.",""],
-["w20","Cash (LKR), zero-forex card & travel insurance","Beach bars, tuk-tuks, surf rentals & card backup for restaurants/casino.",""],
-["w32","Phone cable, power bank, earphones & universal adapter","Type D/G/M plugs in Sri Lanka; earphones for flights & 2–3.5 hr van rides.",""],
-["w21","Wet-clothes ziplock / laundry bag","Separates damp swimwear & dirty laundry on 1 Jan and 4 Jan travel days.",""]
+["w19","Original passport + printed ETA & hotel bookings","Needed for airport immigration and physical 21+ check at Colombo casinos.","",2],
+["w20","Cash (LKR) + zero-forex / bank card","Beach bars, tuk-tuks, surf rentals & card backup for restaurants/casino.","",2],
+["w32","Phone cable, power bank, earphones & universal adapter","Type D/G/M plugs in Sri Lanka; earphones for flights & 2–3.5 hr van rides.","",4],
+["w21","Wet-clothes ziplock / laundry bag","Separates damp swimwear & dirty laundry on 1 Jan and 4 Jan travel days.","",1]
 ]}
 ];
 var G={
@@ -304,29 +310,45 @@ oh+='<div class="when-day"><h3>'+esc(x.d)+' — '+esc(x.t)+'</h3><div class="out
 oh+='</div></div>'});
 os.innerHTML=oh;main.appendChild(os);
 var wc=document.createElement("button");wc.className="chip";wc.type="button";wc.dataset.key="wardrobe";
-wc.innerHTML="<b>Pack</b>Wardrobe";
+wc.innerHTML="<b>Pack</b><span id=\"chipPackSub\">Wardrobe</span>";
 wc.onclick=function(){cur="wardrobe";render();window.scrollTo({top:0})};
 chips.appendChild(wc);
 var ws=document.createElement("section");ws.className="day";ws.id="wardrobe";
+function packSummary(){
+var packed=loadPack(),totalItems=0,doneItems=0,totalRows=0,doneRows=0;
+W.forEach(function(g){g.items.forEach(function(it){
+var q=it[4]||1;totalRows++;totalItems+=q;
+if(packed[it[0]]){doneRows++;doneItems+=q}})});
+return{packed:packed,totalItems:totalItems,doneItems:doneItems,totalRows:totalRows,doneRows:doneRows,leftItems:totalItems-doneItems}}
 function renderWardrobe(){
-var packed=loadPack(),total=0,done=0;
-W.forEach(function(g){g.items.forEach(function(it){total++;if(packed[it[0]])done++})});
-var h='<div class="pack-head"><h2>Trip Wardrobe &amp; Packing List</h2><div class="pack-meta"><span id="packCount">'+done+' / '+total+' packed</span><button type="button" class="reset-btn" id="resetPack">Reset</button></div></div>';
-W.forEach(function(g){
-h+='<div class="pack-group"><h3>'+esc(g.g)+'</h3>';
+var st=packSummary();
+var h='<div class="pack-head"><h2>Trip Wardrobe &amp; Packing List</h2><div class="pack-meta"><span id="packCount">'+st.doneRows+' / '+st.totalRows+' checks</span><button type="button" class="reset-btn" id="resetPack">Reset</button></div></div>';
+h+='<div class="pack-stats"><div class="pack-stat"><b id="statTotal">'+st.totalItems+'</b><span>Total items to pack</span></div><div class="pack-stat"><b id="statDone">'+st.doneItems+'</b><span>Packed</span></div><div class="pack-stat"><b id="statLeft">'+st.leftItems+'</b><span>Left to pack</span></div></div>';
+W.forEach(function(g,gi){
+var gTot=0,gDone=0;
+g.items.forEach(function(it){var q=it[4]||1;gTot+=q;if(st.packed[it[0]])gDone+=q});
+h+='<div class="pack-group"><h3>'+esc(g.g)+'<span id="gcnt'+gi+'">'+gDone+' / '+gTot+' items</span></h3>';
 g.items.forEach(function(it){
-var chk=packed[it[0]]?" checked":"";
+var q=it[4]||1,chk=st.packed[it[0]]?" checked":"";
 var badge=it[3]?'<span class="badge">'+esc(it[3])+'</span>':"";
-h+='<label class="pack-item"><input type="checkbox" data-id="'+it[0]+'"'+chk+'><span><span class="n">'+esc(it[1])+badge+'</span><br><span class="d">'+esc(it[2])+'</span></span></label>'});
+h+='<label class="pack-item"><input type="checkbox" data-id="'+it[0]+'"'+chk+'><span><span class="n"><span class="qty">'+q+'×</span>'+esc(it[1])+badge+'</span><br><span class="d">'+esc(it[2])+'</span></span></label>'});
 h+='</div>'});
 ws.innerHTML=h;
 ws.querySelectorAll('input[type="checkbox"]').forEach(function(cb){
 cb.onchange=function(){var m=loadPack();m[cb.dataset.id]=cb.checked;savePack(m);updateCount()}});
-document.getElementById("resetPack").onclick=function(){savePack({});renderWardrobe()}}
+document.getElementById("resetPack").onclick=function(){savePack({});renderWardrobe()};
+updateCount()}
 function updateCount(){
-var packed=loadPack(),total=0,done=0;
-W.forEach(function(g){g.items.forEach(function(it){total++;if(packed[it[0]])done++})});
-var el=document.getElementById("packCount");if(el)el.textContent=done+" / "+total+" packed"}
+var st=packSummary();
+var el=document.getElementById("packCount");if(el)el.textContent=st.doneRows+" / "+st.totalRows+" checks";
+var s1=document.getElementById("statTotal");if(s1)s1.textContent=st.totalItems;
+var s2=document.getElementById("statDone");if(s2)s2.textContent=st.doneItems;
+var s3=document.getElementById("statLeft");if(s3)s3.textContent=st.leftItems;
+var cs=document.getElementById("chipPackSub");if(cs)cs.textContent=st.doneItems?(st.leftItems+" left"):(st.totalItems+" items");
+W.forEach(function(g,gi){
+var gTot=0,gDone=0;
+g.items.forEach(function(it){var q=it[4]||1;gTot+=q;if(st.packed[it[0]])gDone+=q});
+var ge=document.getElementById("gcnt"+gi);if(ge)ge.textContent=gDone+" / "+gTot+" items"})}
 main.appendChild(ws);
 renderWardrobe();
 function render(){
