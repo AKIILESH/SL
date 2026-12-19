@@ -5,6 +5,9 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
 <title>Sri Lanka South Coast: 30 Dec to 5 Jan</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="preconnect" href="https://lh3.googleusercontent.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Bricolage+Grotesque:wght@500;700&family=Figtree:wght@400;500;600&display=swap" rel="stylesheet">
 <style>
 :root{--bg:#f2f7f6;--card:#ffffff;--ink:#10282f;--mute:#5b727a;--line:#d5e3e2;--accent:#0f7b83;--accent-ink:#ffffff;--sun:#c77a12;--sunbg:#fbf0dc;color-scheme:light;
@@ -373,8 +376,20 @@ return{place:cleaned,location:inferLocation(full,day),cat:cat}}
 function fetchPlaceImage(place,location){
 var key=place.toLowerCase()+"|"+location.toLowerCase();
 if(placeCache.has(key))return placeCache.get(key);
-var p=fetch("/api/place-image?v=2&place="+encodeURIComponent(place)+"&location="+encodeURIComponent(location))
+try{
+var sess=JSON.parse(sessionStorage.getItem("sl_places_sess_v1")||"{}");
+if(sess[key]&&sess[key].found){var sp=Promise.resolve(sess[key]);placeCache.set(key,sp);return sp}
+}catch(e){}
+var pid="";
+try{var pids=JSON.parse(localStorage.getItem("sl_place_ids_v1")||"{}");pid=pids[key]||""}catch(e){}
+var qs="v=3&maxWidthPx=400&place="+encodeURIComponent(place)+"&location="+encodeURIComponent(location)+(pid?"&placeId="+encodeURIComponent(pid):"");
+var p=fetch("/api/place-image?"+qs)
 .then(function(res){return res.ok?res.json():{found:false}})
+.then(function(data){
+if(data&&data.found){
+try{var s=JSON.parse(sessionStorage.getItem("sl_places_sess_v1")||"{}");s[key]=data;sessionStorage.setItem("sl_places_sess_v1",JSON.stringify(s))}catch(e){}
+if(data.placeId){try{var m=JSON.parse(localStorage.getItem("sl_place_ids_v1")||"{}");m[key]=data.placeId;localStorage.setItem("sl_place_ids_v1",JSON.stringify(m))}catch(e){}}}
+return data})
 .catch(function(){return{found:false}});
 placeCache.set(key,p);
 return p}
@@ -542,6 +557,9 @@ c.setAttribute("aria-current",c.dataset.key===String(cur))});
 if(typeof cur==="number")hydrateDayImages(cur);
 }
 render();
+setTimeout(function(){
+D.forEach(function(x,k){if(k!==cur)hydrateDayImages(k)});
+},600);
 </script>
 </body>
 

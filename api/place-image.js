@@ -159,7 +159,7 @@ async function searchVerifiedPlace(place, location, apiKey) {
   return null;
 }
 
-async function fetchPhotoUri(photoName, apiKey, maxWidthPx = 800) {
+async function fetchPhotoUri(photoName, apiKey, maxWidthPx = 400) {
   const url = `${PLACES_API_BASE}/${photoName}/media?maxWidthPx=${maxWidthPx}&skipHttpRedirect=true`;
   const res = await fetch(url, {
     method: "GET",
@@ -181,7 +181,7 @@ function sendJson(res, status, payload, cacheSeconds = 0) {
   res.setHeader("Access-Control-Allow-Methods", "GET, OPTIONS");
   res.setHeader("Content-Type", "application/json; charset=utf-8");
   if (cacheSeconds > 0) {
-    res.setHeader("Cache-Control", `public, max-age=${cacheSeconds}, s-maxage=${cacheSeconds}`);
+    res.setHeader("Cache-Control", `public, max-age=${cacheSeconds}, s-maxage=86400, stale-while-revalidate=604800`);
   } else {
     res.setHeader("Cache-Control", "no-store");
   }
@@ -202,8 +202,9 @@ module.exports = async function handler(req, res) {
   const url = new URL(req.url, "http://localhost");
   const place = (url.searchParams.get("place") || "").trim();
   const location = (url.searchParams.get("location") || "").trim();
-  const rawWidth = parseInt(url.searchParams.get("maxWidthPx") || "800", 10);
-  const maxWidthPx = Number.isFinite(rawWidth) ? Math.min(Math.max(rawWidth, 200), 1600) : 800;
+  const hintedPlaceId = (url.searchParams.get("placeId") || "").trim();
+  const rawWidth = parseInt(url.searchParams.get("maxWidthPx") || "400", 10);
+  const maxWidthPx = Number.isFinite(rawWidth) ? Math.min(Math.max(rawWidth, 200), 1600) : 400;
 
   if (!place) {
     return sendJson(res, 400, { found: false, error: "missing_place" });
@@ -224,9 +225,16 @@ module.exports = async function handler(req, res) {
       return sendJson(res, 200, { found: false, reason: "no_verified_match", cachedPlaceId: true }, 3600);
     }
 
-    if (cached && cached.placeId) {
-      placeObj = await fetchPlaceDetails(cached.placeId, apiKey);
-    } else {
+    const knownPlaceId = (cached && cached.placeId) || hintedPlaceId;
+    if (knownPlaceId) {
+      try {
+        placeObj = await fetchPlaceDetails(knownPlaceId, apiKey);
+      } catch (_) {
+        placeObj = null;
+      }
+      if (placeObj && placeObj.id) placeIdCache.set(cacheKey, { placeId: placeObj.id });
+    }
+    if (!placeObj) {
       placeObj = await searchVerifiedPlace(place, location, apiKey);
       if (!placeObj) {
         placeIdCache.set(cacheKey, { notFound: true });
