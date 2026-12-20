@@ -502,12 +502,13 @@ g.items.forEach(function(it){var q=it[4]||1;gTot+=q;if(st.packed[it[0]])gDone+=q
 var ge=document.getElementById("gcnt"+gi);if(ge)ge.textContent=gDone+" / "+gTot+" items"})}
 main.appendChild(ws);
 renderWardrobe();
-var SPENT_STORE="sl_spent_v4",GROUP_SIZE=5;
+var SPENT_STORE="sl_spent_v5",GROUP_SIZE=5;
 var DEFAULT_SPENT=[
 {id:"s1",name:"Flights (Chennai ↔ Colombo)",amt:29680,mode:"pp",note:"Round-trip flights (30 Dec – 5 Jan)"},
 {id:"s3",name:"Absolute Breeze by Cherins (2 nights)",amt:9820,mode:"grp",note:"First two nights (30 & 31 Dec) for 5 travellers (₹1,964 / person)"},
 {id:"s2",name:"Chill Vibes Hostel (3 nights)",amt:5580,mode:"pp",note:"₹1,860 / night / person × 3 nights (1, 2, 3 Jan)"},
-{id:"s4",name:"The Ruins Lunch (2 Jan)",amt:1680,mode:"pp",note:"Beachfront chill & lunch at The Ruins, Hiriketiya (₹1,680 / person)"}
+{id:"s4",name:"The Ruins Lunch (2 Jan)",amt:1680,mode:"pp",note:"Beachfront chill & lunch at The Ruins, Hiriketiya (₹1,680 / person)"},
+{id:"s5",name:"Morning Surfing",amt:1400,mode:"pp",note:"Hiriketiya Bay surf session (₹1,400 / person)"}
 ];
 function loadSpent(){try{var raw=localStorage.getItem(SPENT_STORE);return raw?JSON.parse(raw):DEFAULT_SPENT.slice()}catch(e){return DEFAULT_SPENT.slice()}}
 function saveSpent(arr){try{localStorage.setItem(SPENT_STORE,JSON.stringify(arr))}catch(e){}}
