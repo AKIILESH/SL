@@ -158,11 +158,11 @@ var D=[
 ["19:30","Dinner at Dots Bay House","On Hiriketiya beach. Book a table for five."],
 ["21:30","Saturday night party at Dots Bay House","Live music, DJ, and beach party. The biggest night of the week in Hiriketiya."]]},
 {d:"Sun 3 Jan",s:"3 Jan",w:"Hiriketiya",t:"Last full night",tag:"",o:[
-["07:00 Morning Surf",["rash","sageTrunks","towel"]],
+["07:00 Morning Kayaking",["rash","sageTrunks","towel"]],
 ["10:00 La Playa & Sunset",["whiteTee","sandOver","sandShorts","blackSlides"]],
 ["19:30 Betaz & Games",["oliveTee","sandShorts","blackSlides"]]
 ],i:[
-["07:00","Morning surf at the bay","Early morning session at Hiriketiya bay."],
+["07:00","Morning kayaking at Mawella Lagoon","Calm flat-water paddle through the mangroves near Hiriketiya before the midday heat."],
 ["10:00","Chill & lunch at La Playa Hiriketiya","Beachfront daybeds, pool, drinks, and lunch by the bay."],
 ["17:45","Bay sunset","Your last one in Hiriketiya."],
 ["19:30","Dinner at Betaz Hiriketiya","Elevated ocean-view terrace at Sea View Clay House with cocktails and seafood. Book a table for five."],
@@ -357,6 +357,7 @@ if(low.indexOf("closenberg")!==-1&&/countdown/i.test(title))return{place:"Closen
 if(low.indexOf("galle fort")!==-1||/lunch in galle|leave for galle/i.test(title))return{place:"Galle Fort",location:"Galle, Sri Lanka",cat:"landmark"};
 if(low.indexOf("chill vibes hostel")!==-1)return{place:"Chill Vibes Hostel",location:"Hiriketiya, Dickwella, Sri Lanka",cat:"hotel"};
 if(/casino night/i.test(title))return null;
+if(/kayak/i.test(tlow))return{place:"Kayaking Mawella Lagoon",location:"Dickwella, Sri Lanka",cat:"beach"};
 if(/\bthe bay\b|bay sunset/i.test(tlow))return{place:"Hiriketiya Beach",location:"Hiriketiya, Dickwella, Sri Lanka",cat:/surf/i.test(title)?"surf":"beach"};
 var cleaned=title
 .replace(/^(be at|arrive at|check in at|check out from|check out & leave for|head to|dinner and party at|saturday night party at|chill & lunch at|chill at|brunch at|dinner at|dinner in|lunch in|lunch at|sauna at)\s+/i,"")
