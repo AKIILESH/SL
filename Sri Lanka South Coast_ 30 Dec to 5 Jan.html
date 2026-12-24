@@ -138,7 +138,7 @@ var D=[
 ["19:30","NYE dinner","Ceylon Sliders in Ahangama, or the Closenberg gala dinner in Galle if tickets exist."],
 ["23:30","Countdown and party","Ahangama or Closenberg in Galle. Confirm tickets first and pre-book a driver back."]]},
 {d:"Fri 1 Jan",s:"1 Jan",w:"Ahangama to Hiriketiya",t:"Recover, then move east",tag:"",o:[
-["13:00 COCOSA",["butterCamp","oliveShorts","brownSandals"]],
+["13:00 COCOSA",["floralCamp","oliveShorts","brownSandals"]],
 ["21:30 Secret Jungle Party",["blackTee","oliveShorts","whiteSneakers","spray"]]
 ],i:[
 ["12:00","Check out from Absolute Breeze by Cherins","Pack up and head towards Hiriketiya."],
@@ -160,7 +160,7 @@ var D=[
 {d:"Sun 3 Jan",s:"3 Jan",w:"Hiriketiya",t:"Last full night",tag:"",o:[
 ["07:00 Morning Kayaking",["rash","sageTrunks","towel"]],
 ["10:00 La Playa & Sunset",["whiteTee","sandOver","sandShorts","blackSlides"]],
-["19:30 Betaz & Games",["oliveTee","sandShorts","blackSlides"]]
+["19:30 Betaz & Games",["floralCamp","sandShorts","blackSlides"]]
 ],i:[
 ["07:00","Morning kayaking at Mawella Lagoon","Calm flat-water paddle through the mangroves near Hiriketiya before the midday heat."],
 ["10:00","Chill & lunch at La Playa Hiriketiya","Beachfront daybeds, pool, drinks, and lunch by the bay."],
@@ -197,6 +197,7 @@ var W=[
 ]},
 {g:"Tops",items:[
 ["w5","Short-sleeve camp-collar shirts — Butter Yellow & Olive/Cream Topo Print","Butter yellow pops with Olive shorts & Black chinos; Olive Topo pairs with White pants & Sand shorts.","",2],
+["w33","Short-sleeve camp-collar shirt — White w/ Brown Floral Line Art","Resort piece bought; brown embroidery pairs cleanly with Olive/Sand shorts, Brown sandals & White/Black pants.","Owned",1],
 ["w6","Crisp collared shirt or smart polo — Sky Blue or Crisp White","Sharp contrast with Black chinos (and clean with White cotton pants) for Colombo casino entry.","",1],
 ["w7","Breathable tees / tanks — Black, Oatmeal (Ecru), Olive & White","Black/charcoal for Secret Jungle Party; light neutrals for daytime heat.","",4],
 ["w8","Light long-sleeve linen overshirt — Sand (Beige) or Light Chambray","Sun cover-up after surf + clean layering piece for flights and heavy casino AC.","",1],
@@ -250,6 +251,7 @@ oliveTee:["tee","#556347","Olive Tee"],
 sandOver:["overshirt","#d5bc96","Sand Overshirt"],
 butterCamp:["camp","#f3e5ab","Butter Shirt"],
 topoCamp:["camp","#4a4337","Olive Topo Shirt",1],
+floralCamp:["camp","#faf8f4","White Floral Shirt",2],
 skyPolo:["polo","#7eb6d9","Sky Blue Polo"],
 rash:["rash","#1c2430","UV Rash Guard"],
 whiteSneakers:["sneakers","#f7f5ef","White Sneakers"],
@@ -283,7 +285,8 @@ var tf=top[1],tt=top[0];
 if(tt==="tee")p+='<path d="M45 10 Q55 16 65 10 L82 19 L77 28 L70 24 L70 48 L40 48 L40 24 L33 28 L28 19 Z" fill="'+tf+'" '+S+'/>';
 else if(tt==="camp"){
 p+='<path d="M45 10 L55 21 L65 10 L82 19 L77 28 L70 24 L70 48 L40 48 L40 24 L33 28 L28 19 Z" fill="'+tf+'" '+S+'/>';
-if(top[3])p+='<path d="M33 17 Q37 22 33 26 M42 20 Q49 27 42 36 Q48 41 43 46 M60 22 Q67 27 62 35 Q67 41 61 46 M73 16 Q77 21 74 26" fill="none" stroke="#efeadd" stroke-width="1.2" stroke-linecap="round"/><path d="M45 27 Q51 32 45 40 M64 26 Q60 33 65 41" fill="none" stroke="#7e9a81" stroke-width="1.3" stroke-linecap="round"/>';
+if(top[3]===1)p+='<path d="M33 17 Q37 22 33 26 M42 20 Q49 27 42 36 Q48 41 43 46 M60 22 Q67 27 62 35 Q67 41 61 46 M73 16 Q77 21 74 26" fill="none" stroke="#efeadd" stroke-width="1.2" stroke-linecap="round"/><path d="M45 27 Q51 32 45 40 M64 26 Q60 33 65 41" fill="none" stroke="#7e9a81" stroke-width="1.3" stroke-linecap="round"/>';
+else if(top[3]===2)p+='<path d="M44 18 Q48 14 49 20 Q46 24 44 18 M60 19 Q66 14 67 22 Q62 27 60 19 M43 29 Q47 28 46 33 Q42 34 43 29 M59 34 Q65 31 66 38 Q61 41 59 34 M47 40 Q53 38 52 46 Q46 46 47 40" fill="none" stroke="#7a5442" stroke-width="1.25" stroke-linecap="round"/>';
 p+='<path d="M45 10 L43 18 L55 21 M65 10 L67 18 L55 21 M55 21 L55 48" fill="none" '+S+'/>'}
 else if(tt==="polo")p+='<path d="M45 10 L55 14 L65 10 L82 19 L77 28 L70 24 L70 48 L40 48 L40 24 L33 28 L28 19 Z" fill="'+tf+'" '+S+'/><path d="M46 10 L51 17 L55 14 L59 17 L64 10 M55 14 L55 25" fill="none" '+S+'/>';
 else if(tt==="rash")p+='<path d="M46 10 Q55 14 64 10 L90 32 L84 38 L70 23 L70 48 L40 48 L40 23 L26 38 L20 32 Z" fill="'+tf+'" '+S+'/><path d="M46 10 L40 23 M64 10 L70 23" fill="none" '+S+'/>'}
