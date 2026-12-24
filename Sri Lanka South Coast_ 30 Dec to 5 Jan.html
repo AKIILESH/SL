@@ -170,7 +170,7 @@ var D=[
 {d:"Mon 4 Jan",s:"4 Jan",w:"Hiriketiya to Colombo",t:"Last night: Colombo casino",tag:"",o:[
 ["07:00 Final Morning Surf",["rash","navyTrunks","towel"]],
 ["11:30 Galle Fort Lunch",["whiteTee","oliveShorts","whiteSneakers","cap"]],
-["19:00 Colombo & Casino",["skyPolo","sandOver","blackChinos","whiteSneakers","passport"]]
+["19:00 Colombo & Casino",["geoPolo","sandOver","blackChinos","whiteSneakers","passport"]]
 ],i:[
 ["07:00","Morning surf at the bay","Final surf session at Hiriketiya before heading to Colombo."],
 ["09:30","Breakfast and coffee","Slow morning by the bay before packing."],
@@ -191,14 +191,14 @@ var D=[
 var W=[
 {g:"Bottoms",items:[
 ["w1","White cotton pants","Anchor piece for NYE night or Colombo casino (keep clean for evenings).","Owned",1],
-["w2","Black chinos","High-contrast with white, butter-yellow & sky-blue tops; ideal for Colombo casino & flights.","Owned",1],
+["w2","Black chinos","High-contrast with white, butter-yellow & slate-blue tops; ideal for Colombo casino & flights.","Owned",1],
 ["w3","Casual chino / linen shorts — Sand (Khaki) & Olive Green","Neutral base that pairs cleanly with every tee and camp-collar shirt.","",2],
 ["w4","Swim trunks — Sage-Teal Tropical Print & Solid Navy/Black","Sage-teal print doubles as day shorts (Kai, La Playa, The Ruins); solid Navy/Black as dry backup.","",2]
 ]},
 {g:"Tops",items:[
 ["w5","Short-sleeve camp-collar shirts — Butter Yellow & Olive/Cream Topo Print","Butter yellow pops with Olive shorts & Black chinos; Olive Topo pairs with White pants & Sand shorts.","",2],
 ["w33","Short-sleeve camp-collar shirt — White w/ Brown Floral Line Art","Resort piece bought; brown embroidery pairs cleanly with Olive/Sand shorts, Brown sandals & White/Black pants.","Owned",1],
-["w6","Crisp collared shirt or smart polo — Sky Blue or Crisp White","Sharp contrast with Black chinos (and clean with White cotton pants) for Colombo casino entry.","",1],
+["w6","Smart textured polo — Slate Blue w/ White Geometric Print","Crisp collared fit you bought; sharp contrast with Black chinos (and clean with White cotton pants) for Colombo casino entry.","Owned",1],
 ["w7","Breathable tees / tanks — Black, Oatmeal (Ecru), Olive & White","Black/charcoal for Secret Jungle Party; light neutrals for daytime heat.","",4],
 ["w8","Light long-sleeve linen overshirt — Sand (Beige) or Light Chambray","Sun cover-up after surf + clean layering piece for flights and heavy casino AC.","",1],
 ["w9","UV surf rash guard (UPF 50+) — Black or Navy","Hides surf wax/salt stains and protects shoulders during 7 AM water sessions.","",1]
@@ -252,7 +252,7 @@ sandOver:["overshirt","#d5bc96","Sand Overshirt"],
 butterCamp:["camp","#f3e5ab","Butter Shirt"],
 topoCamp:["camp","#4a4337","Olive Topo Shirt",1],
 floralCamp:["camp","#faf8f4","White Floral Shirt",2],
-skyPolo:["polo","#7eb6d9","Sky Blue Polo"],
+geoPolo:["polo","#5b7396","Slate Geo Polo",1],
 rash:["rash","#1c2430","UV Rash Guard"],
 whiteSneakers:["sneakers","#f7f5ef","White Sneakers"],
 blackSlides:["slides","#1e2228","Black Slides"],
@@ -288,7 +288,10 @@ p+='<path d="M45 10 L55 21 L65 10 L82 19 L77 28 L70 24 L70 48 L40 48 L40 24 L33 
 if(top[3]===1)p+='<path d="M33 17 Q37 22 33 26 M42 20 Q49 27 42 36 Q48 41 43 46 M60 22 Q67 27 62 35 Q67 41 61 46 M73 16 Q77 21 74 26" fill="none" stroke="#efeadd" stroke-width="1.2" stroke-linecap="round"/><path d="M45 27 Q51 32 45 40 M64 26 Q60 33 65 41" fill="none" stroke="#7e9a81" stroke-width="1.3" stroke-linecap="round"/>';
 else if(top[3]===2)p+='<path d="M44 18 Q48 14 49 20 Q46 24 44 18 M60 19 Q66 14 67 22 Q62 27 60 19 M43 29 Q47 28 46 33 Q42 34 43 29 M59 34 Q65 31 66 38 Q61 41 59 34 M47 40 Q53 38 52 46 Q46 46 47 40" fill="none" stroke="#7a5442" stroke-width="1.25" stroke-linecap="round"/>';
 p+='<path d="M45 10 L43 18 L55 21 M65 10 L67 18 L55 21 M55 21 L55 48" fill="none" '+S+'/>'}
-else if(tt==="polo")p+='<path d="M45 10 L55 14 L65 10 L82 19 L77 28 L70 24 L70 48 L40 48 L40 24 L33 28 L28 19 Z" fill="'+tf+'" '+S+'/><path d="M46 10 L51 17 L55 14 L59 17 L64 10 M55 14 L55 25" fill="none" '+S+'/>';
+else if(tt==="polo"){
+p+='<path d="M45 10 L55 14 L65 10 L82 19 L77 28 L70 24 L70 48 L40 48 L40 24 L33 28 L28 19 Z" fill="'+tf+'" '+S+'/>';
+if(top[3])p+='<path d="M41 21 L46 26 L41 31 L36 26 Z M64 21 L69 26 L64 31 L59 26 Z M47 32 L52 37 L47 42 L42 37 Z M58 32 L63 37 L58 42 L53 37 Z M52 41 L57 46 L52 49 M32 20 L36 24 M74 20 L78 24" fill="none" stroke="#e2e8f0" stroke-width="0.9" stroke-linecap="round"/>';
+p+='<path d="M46 10 L51 17 L55 14 L59 17 L64 10 M55 14 L55 25" fill="none" '+S+'/>'}
 else if(tt==="rash")p+='<path d="M46 10 Q55 14 64 10 L90 32 L84 38 L70 23 L70 48 L40 48 L40 23 L26 38 L20 32 Z" fill="'+tf+'" '+S+'/><path d="M46 10 L40 23 M64 10 L70 23" fill="none" '+S+'/>'}
 if(over){
 var ov=over[1];
