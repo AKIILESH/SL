@@ -159,7 +159,7 @@ var D=[
 ["21:30","Saturday night party at Dots Bay House","Live music, DJ, and beach party. The biggest night of the week in Hiriketiya."]]},
 {d:"Sun 3 Jan",s:"3 Jan",w:"Hiriketiya",t:"Last full night",tag:"",o:[
 ["07:00 Morning Kayaking",["rash","sageTrunks","towel"]],
-["10:00 La Playa & Sunset",["whiteTee","sandOver","stripeShorts","blackSlides"]],
+["10:00 La Playa & Sunset",["whiteTee","sandOver","checkShorts","blackSlides"]],
 ["19:30 Betaz & Games",["floralCamp","sandShorts","blackSlides"]]
 ],i:[
 ["07:00","Morning kayaking at Mawella Lagoon","Calm flat-water paddle through the mangroves near Hiriketiya before the midday heat."],
@@ -209,7 +209,7 @@ var W=[
 ["w12","Leather sandals — Cognac / Dark Brown","Dressed-up coastal pair for white cotton pants on NYE, Galle Fort, flights & evenings.","",1]
 ]},
 {g:"Inners & Sleepwear",items:[
-["w34","WES Lounge cotton boxers — Light Beige Checkered & Brown Striped","Owned pack of 2 replacing Navy trunks (cotton isn't quick-dry swim fabric, so use Brown Stripe as dry post-surf/lounge shorts & Beige Check for hostel/sleep; swim in Olive Print Trunks).","Owned",2],
+["w34","WES Lounge cotton boxers — Sage-Beige Checkered & Brown Striped","Owned pack of 2 replacing Navy trunks (cotton isn't quick-dry swim fabric, so wear Brown Stripe at The Ruins & Sage Check at La Playa/hostel; swim in Olive Print Trunks).","Owned",2],
 ["w22","Remaining breathable underwear / boxers","6 more for daily wear + spares after Ember & Ice sauna, kayaking & surf.","",6],
 ["w24","Sleepwear — 1 sleep shorts + 1 loose sleep tee","Comfortable AC sleepwear for Absolute Breeze by Cherins & Chill Vibes Hostel.","",2]
 ]},
@@ -239,6 +239,7 @@ blackChinos:["pants","#22262e","Black Chinos"],
 whitePants:["pants","#f7f5ef","White Pants"],
 sandShorts:["shorts","#d5bc96","Sand Shorts"],
 brownBoxers:["shorts","#463832","Brown Stripe Shorts",3],
+checkShorts:["shorts","#b8b59f","Sage Check Shorts",4],
 sageTrunks:["trunks","#61796c","Olive Print Trunks",1],
 stripeShorts:["trunks","#f2efe8","Blue Stripe Shorts",2],
 oatTee:["tee","#ebe3d5","Oatmeal Tee"],
@@ -298,6 +299,7 @@ if(bt==="pants")p+='<path d="M40 48 L70 48 L73 95 L59 95 L55 64 L51 95 L37 95 Z"
 else if(bt==="shorts"){
 p+='<path d="M40 48 L70 48 L73 75 L58 75 L55 61 L52 75 L37 75 Z" fill="'+bf+'" '+S+'/>';
 if(bot[3]===3)p+='<path d="M41 49 L39 75 M45 49 L44 75 M49 49 L49 75 M53 49 L53 61 M57 49 L57 61 M61 49 L61 75 M65 49 L66 75 M69 49 L71 75" fill="none" stroke="#ebe6dc" stroke-width="0.9" stroke-linecap="round"/>';
+else if(bot[3]===4)p+='<path d="M39 58 L71 58 M38 64 L72 64 M37 70 L73 70 M43 53 L41 75 M49 53 L48 75 M61 53 L62 75 M67 53 L69 75" fill="none" stroke="#ebe9df" stroke-width="0.85" stroke-dasharray="1.5 1.5"/><circle cx="67" cy="70" r="1.4" fill="#2f2923"/>';
 p+='<path d="M40 53 L70 53" fill="none" '+S+'/>'}
 else if(bt==="trunks"){
 p+='<path d="M40 48 L70 48 L73 73 L58 73 L55 60 L52 73 L37 73 Z" fill="'+bf+'" '+S+'/>';
