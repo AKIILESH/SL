@@ -129,7 +129,7 @@ var D=[
 ["19:30","Head to The Doctor's House","A short tuk-tuk ride."],
 ["20:00","Dinner and party at The Doctor's House","Wood-fired pizza dinner, then DJs and music (6 pm to midnight on Wednesdays, and Dec 30 is a Wednesday)."]]},
 {d:"Thu 31 Dec",s:"31 Dec",w:"Madiha to Ahangama (placeholder)",t:"New Year’s Eve",tag:"NYE",o:[
-["10:30 Kai Beach Club",["oatTee","sageTrunks","blackSlides"]],
+["10:30 Kai Beach Club",["oatTee","stripeShorts","blackSlides"]],
 ["15:30 Ember & Ice Sauna",["navyTrunks","towel","blackSlides"]],
 ["19:30 NYE Dinner & Party",["topoCamp","whitePants","brownSandals"]]
 ],i:[
@@ -149,7 +149,7 @@ var D=[
 ["21:30","Secret Jungle Party","Famous Friday night party in the jungle near Hiriketiya with live DJs and dancing till late."]]},
 {d:"Sat 2 Jan",s:"2 Jan",w:"Hiriketiya",t:"Surf, temple and a night out",tag:"",o:[
 ["07:00 Morning Surf",["rash","navyTrunks","towel"]],
-["10:00 The Ruins",["oatTee","sageTrunks","cap","blackSlides"]],
+["10:00 The Ruins",["oatTee","stripeShorts","cap","blackSlides"]],
 ["19:30 Dots Bay House",["topoCamp","oliveShorts","blackSlides"]]
 ],i:[
 ["07:00","Morning surf at the bay","Mornings are calmer with cleaner waves."],
@@ -158,7 +158,7 @@ var D=[
 ["19:30","Dinner at Dots Bay House","On Hiriketiya beach. Book a table for five."],
 ["21:30","Saturday night party at Dots Bay House","Live music, DJ, and beach party. The biggest night of the week in Hiriketiya."]]},
 {d:"Sun 3 Jan",s:"3 Jan",w:"Hiriketiya",t:"Last full night",tag:"",o:[
-["07:00 Morning Kayaking",["rash","sageTrunks","towel"]],
+["07:00 Morning Kayaking",["rash","stripeShorts","towel"]],
 ["10:00 La Playa & Sunset",["whiteTee","sandOver","sandShorts","blackSlides"]],
 ["19:30 Betaz & Games",["floralCamp","sandShorts","blackSlides"]]
 ],i:[
@@ -193,7 +193,8 @@ var W=[
 ["w1","White cotton pants","Anchor piece for NYE night or Colombo casino (keep clean for evenings).","Owned",1],
 ["w2","Black chinos","High-contrast with white, olive/cream & slate-blue tops; ideal for Colombo casino & flights.","Owned",1],
 ["w3","Casual chino / linen shorts — Sand (Khaki) & Olive Green","Neutral base that pairs cleanly with every tee and camp-collar shirt.","",2],
-["w4","Swim trunks — Sage-Teal Tropical Print & Solid Navy/Black","Sage-teal print doubles as day shorts (Kai, La Playa, The Ruins); solid Navy/Black as dry backup.","",2]
+["w35","Blue-striped beach shorts — Cream & Indigo Seersucker","Owned pair doubling as day/pool shorts (Kai, The Ruins, kayaking); matches Oatmeal/White tees & Denim cap.","Owned",1],
+["w4","Swim trunks (backup) — Solid Navy / Black","Quick-dry solid trunks for Kai Ahangama (30 Dec), Ember & Ice sauna & 7 AM surf.","",1]
 ]},
 {g:"Tops",items:[
 ["w5","Relaxed-fit camp-collar shirt — Olive/Cream Topo Print (or Butter Yellow)","Buy 1 more relaxed shirt: dark olive/cream contrasts sharply with NYE White pants & Sand shorts alongside your White Floral shirt.","",1],
@@ -239,7 +240,7 @@ whitePants:["pants","#f7f5ef","White Pants"],
 sandShorts:["shorts","#d5bc96","Sand Shorts"],
 oliveShorts:["shorts","#556347","Olive Shorts"],
 navyTrunks:["trunks","#1e3557","Navy Trunks"],
-sageTrunks:["trunks","#61796c","Sage Print Trunks",1],
+stripeShorts:["trunks","#f2efe8","Blue Stripe Shorts",1],
 oatTee:["tee","#ebe3d5","Oatmeal Tee"],
 whiteTee:["tee","#f7f5ef","White Tee"],
 oliveTee:["tee","#556347","Olive Tee"],
@@ -298,8 +299,8 @@ if(bt==="pants")p+='<path d="M40 48 L70 48 L73 95 L59 95 L55 64 L51 95 L37 95 Z"
 else if(bt==="shorts")p+='<path d="M40 48 L70 48 L73 75 L58 75 L55 61 L52 75 L37 75 Z" fill="'+bf+'" '+S+'/><path d="M40 53 L70 53" fill="none" '+S+'/>';
 else if(bt==="trunks"){
 p+='<path d="M40 48 L70 48 L73 73 L58 73 L55 60 L52 73 L37 73 Z" fill="'+bf+'" '+S+'/>';
-if(bot[3])p+='<path d="M43 58 Q45 55 47 58 M45 58 L45 63 M61 57 Q63 54 65 57 M63 57 L63 62 M44 68 L48 68 M60 67 L64 67" fill="none" stroke="#ebe8dc" stroke-width="1.2" stroke-linecap="round"/><circle cx="48" cy="62" r="1" fill="#ebe8dc"/><circle cx="62" cy="65" r="1" fill="#ebe8dc"/>';
-p+='<path d="M52 51 L55 56 L58 51" fill="none" stroke="'+(bot[3]?"#111827":"#ffffff")+'" stroke-width="1.6" stroke-linecap="round"/>'}}
+if(bot[3])p+='<path d="M41 49 L39 73 M45 49 L44 73 M49 49 L49 73 M53 49 L53 60 M57 49 L57 60 M61 49 L61 73 M65 49 L66 73 M69 49 L71 73" fill="none" stroke="#3d5f88" stroke-width="1.35" stroke-linecap="round"/>';
+p+='<path d="M52 51 L55 56 L58 51" fill="none" stroke="'+(bot[3]?"#64748b":"#ffffff")+'" stroke-width="1.6" stroke-linecap="round"/>'}}
 if(shoe){
 var sf=shoe[1],st=shoe[0],sy=isPants?98:82;
 if(st==="sneakers"){
