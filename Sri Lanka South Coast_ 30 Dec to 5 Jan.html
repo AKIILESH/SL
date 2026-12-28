@@ -115,7 +115,7 @@ li:first-child{border-top:0}
 var D=[
 {d:"Wed 30 Dec",s:"30 Dec",w:"Colombo to Ahangama to Madiha",t:"Arrive and settle in",tag:"",o:[
 ["07:15 Flight & Van",["oatTee","sandOver","blackChinos","brownSandals"]],
-["17:15 Kai Ahangama",["oatTee","navyTrunks","blackSlides"]],
+["17:15 Kai Ahangama",["oatTee","sageTrunks","blackSlides"]],
 ["19:30 Doctor's House",["floralCamp","sandShorts","blackSlides"]]
 ],i:[
 ["07:15","Be at Chennai airport","International check-in."],
@@ -130,7 +130,7 @@ var D=[
 ["20:00","Dinner and party at The Doctor's House","Wood-fired pizza dinner, then DJs and music (6 pm to midnight on Wednesdays, and Dec 30 is a Wednesday)."]]},
 {d:"Thu 31 Dec",s:"31 Dec",w:"Madiha to Ahangama (placeholder)",t:"New Year’s Eve",tag:"NYE",o:[
 ["10:30 Kai Beach Club",["oatTee","sageTrunks","blackSlides"]],
-["15:30 Ember & Ice Sauna",["navyTrunks","towel","blackSlides"]],
+["15:30 Ember & Ice Sauna",["sageTrunks","towel","blackSlides"]],
 ["19:30 NYE Dinner & Party",["topoCamp","whitePants","brownSandals"]]
 ],i:[
 ["10:30","Kai Beach Club & Pool","Pool, daybeds, and oceanfront vibes in Ahangama."],
@@ -148,8 +148,8 @@ var D=[
 ["19:30","Dinner at RAA","Beachside Sri Lankan kitchen & arrack bar at Hiriketiya Bay (by the Smoke & Bitters team). Book a table for five."],
 ["21:30","Secret Jungle Party","Famous Friday night party in the jungle near Hiriketiya with live DJs and dancing till late."]]},
 {d:"Sat 2 Jan",s:"2 Jan",w:"Hiriketiya",t:"Surf, temple and a night out",tag:"",o:[
-["07:00 Morning Surf",["rash","navyTrunks","towel"]],
-["10:00 The Ruins",["oatTee","sageTrunks","cap","blackSlides"]],
+["07:00 Morning Surf",["rash","sageTrunks","towel"]],
+["10:00 The Ruins",["oatTee","brownBoxers","cap","blackSlides"]],
 ["19:30 Dots Bay House",["topoCamp","sandShorts","blackSlides"]]
 ],i:[
 ["07:00","Morning surf at the bay","Mornings are calmer with cleaner waves."],
@@ -168,7 +168,7 @@ var D=[
 ["19:30","Dinner at Betaz Hiriketiya","Elevated ocean-view terrace at Sea View Clay House with cocktails and seafood. Book a table for five."],
 ["21:30","Hostel games","Social games and drinks at Chill Vibes Hostel before tomorrow's drive."]]},
 {d:"Mon 4 Jan",s:"4 Jan",w:"Hiriketiya to Colombo",t:"Last night: Colombo casino",tag:"",o:[
-["07:00 Final Morning Surf",["rash","navyTrunks","towel"]],
+["07:00 Final Morning Surf",["rash","sageTrunks","towel"]],
 ["11:30 Galle Fort Lunch",["whiteTee","stripeShorts","brownSandals","cap"]],
 ["19:00 Colombo & Casino",["geoPolo","sandOver","blackChinos","brownSandals","passport"]]
 ],i:[
@@ -194,8 +194,7 @@ var W=[
 ["w2","Black chinos","High-contrast with white, olive/cream & slate-blue tops; ideal for Colombo casino & flights.","Owned",1],
 ["w3","Casual chino / linen shorts — Sand (Khaki)","Neutral base that pairs cleanly with every tee and camp-collar shirt.","",1],
 ["w35","Blue-striped seersucker shorts — Cream & Indigo Stripe","Owned pair replacing olive shorts; crisp match with White/Oatmeal tees, Sand overshirt & Denim cap.","Owned",1],
-["w36","Swim trunks — Olive / Sage-Teal Tropical Print","Owned print trunks for Kai Beach Club, The Ruins, kayaking & beach days.","Owned",1],
-["w4","Swim trunks (backup) — Solid Navy / Black","Quick-dry solid trunks for Kai Ahangama (30 Dec), Ember & Ice sauna & 7 AM surf.","",1]
+["w36","Swim trunks — Olive / Sage-Teal Tropical Print","Owned quick-dry print trunks for all water sessions (Kai pools, Ember & Ice sauna, surf & kayaking).","Owned",1]
 ]},
 {g:"Tops",items:[
 ["w5","Relaxed-fit camp-collar shirt — Olive/Cream Topo Print (or Butter Yellow)","Buy 1 more relaxed shirt: dark olive/cream contrasts sharply with NYE White pants & Sand shorts alongside your White Floral shirt.","",1],
@@ -210,7 +209,7 @@ var W=[
 ["w12","Leather sandals — Cognac / Dark Brown","Dressed-up coastal pair for white cotton pants on NYE, Galle Fort, flights & evenings.","",1]
 ]},
 {g:"Inners & Sleepwear",items:[
-["w34","WES Lounge cotton boxers — Light Beige Checkered & Brown Striped","Relaxed-fit breathable cotton (pack of 2); great for daily wear or hostel lounging/sleep.","Owned",2],
+["w34","WES Lounge cotton boxers — Light Beige Checkered & Brown Striped","Owned pack of 2 replacing Navy trunks (cotton isn't quick-dry swim fabric, so use Brown Stripe as dry post-surf/lounge shorts & Beige Check for hostel/sleep; swim in Olive Print Trunks).","Owned",2],
 ["w22","Remaining breathable underwear / boxers","6 more for daily wear + spares after Ember & Ice sauna, kayaking & surf.","",6],
 ["w24","Sleepwear — 1 sleep shorts + 1 loose sleep tee","Comfortable AC sleepwear for Absolute Breeze by Cherins & Chill Vibes Hostel.","",2]
 ]},
@@ -239,7 +238,7 @@ var G={
 blackChinos:["pants","#22262e","Black Chinos"],
 whitePants:["pants","#f7f5ef","White Pants"],
 sandShorts:["shorts","#d5bc96","Sand Shorts"],
-navyTrunks:["trunks","#1e3557","Navy Trunks"],
+brownBoxers:["shorts","#463832","Brown Stripe Shorts",3],
 sageTrunks:["trunks","#61796c","Olive Print Trunks",1],
 stripeShorts:["trunks","#f2efe8","Blue Stripe Shorts",2],
 oatTee:["tee","#ebe3d5","Oatmeal Tee"],
@@ -297,7 +296,10 @@ p+='<path d="M45 10 L55 14 L65 10 L90 32 L84 38 L70 23 L70 49 L40 49 L40 23 L26 
 if(bot){
 var bf=bot[1],bt=bot[0];
 if(bt==="pants")p+='<path d="M40 48 L70 48 L73 95 L59 95 L55 64 L51 95 L37 95 Z" fill="'+bf+'" '+S+'/><path d="M40 53 L70 53 M55 53 L55 61" fill="none" '+S+'/>';
-else if(bt==="shorts")p+='<path d="M40 48 L70 48 L73 75 L58 75 L55 61 L52 75 L37 75 Z" fill="'+bf+'" '+S+'/><path d="M40 53 L70 53" fill="none" '+S+'/>';
+else if(bt==="shorts"){
+p+='<path d="M40 48 L70 48 L73 75 L58 75 L55 61 L52 75 L37 75 Z" fill="'+bf+'" '+S+'/>';
+if(bot[3]===3)p+='<path d="M41 49 L39 75 M45 49 L44 75 M49 49 L49 75 M53 49 L53 61 M57 49 L57 61 M61 49 L61 75 M65 49 L66 75 M69 49 L71 75" fill="none" stroke="#ebe6dc" stroke-width="0.9" stroke-linecap="round"/>';
+p+='<path d="M40 53 L70 53" fill="none" '+S+'/>'}
 else if(bt==="trunks"){
 p+='<path d="M40 48 L70 48 L73 73 L58 73 L55 60 L52 73 L37 73 Z" fill="'+bf+'" '+S+'/>';
 if(bot[3]===1)p+='<path d="M43 58 Q45 55 47 58 M45 58 L45 63 M61 57 Q63 54 65 57 M63 57 L63 62 M44 68 L48 68 M60 67 L64 67" fill="none" stroke="#ebe8dc" stroke-width="1.2" stroke-linecap="round"/><circle cx="48" cy="62" r="1" fill="#ebe8dc"/><circle cx="62" cy="65" r="1" fill="#ebe8dc"/>';
