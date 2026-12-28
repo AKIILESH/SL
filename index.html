@@ -131,7 +131,7 @@ var D=[
 {d:"Thu 31 Dec",s:"31 Dec",w:"Madiha to Ahangama (placeholder)",t:"New Year’s Eve",tag:"NYE",o:[
 ["10:30 Kai Beach Club",["oatTee","sageTrunks","blackSlides"]],
 ["15:30 Ember & Ice Sauna",["sageTrunks","towel","blackSlides"]],
-["19:30 NYE Dinner & Party",["topoCamp","whitePants","brownSandals"]]
+["19:30 NYE Dinner & Party",["butterCamp","whitePants","brownSandals"]]
 ],i:[
 ["10:30","Kai Beach Club & Pool","Pool, daybeds, and oceanfront vibes in Ahangama."],
 ["15:30","Sauna at Ember & Ice","Sauna and ice bath session in Ahangama to reset before tonight."],
@@ -150,7 +150,7 @@ var D=[
 {d:"Sat 2 Jan",s:"2 Jan",w:"Hiriketiya",t:"Surf, temple and a night out",tag:"",o:[
 ["07:00 Morning Surf",["rash","sageTrunks","towel"]],
 ["10:00 The Ruins",["oatTee","brownBoxers","cap","blackSlides"]],
-["19:30 Dots Bay House",["topoCamp","sandShorts","blackSlides"]]
+["19:30 Dots Bay House",["butterCamp","stripeShorts","blackSlides"]]
 ],i:[
 ["07:00","Morning surf at the bay","Mornings are calmer with cleaner waves."],
 ["10:00","Chill & lunch at The Ruins","Waterfront loungers, ocean breeze, and coastal lunch right by the bay."],
@@ -191,13 +191,13 @@ var D=[
 var W=[
 {g:"Bottoms",items:[
 ["w1","White cotton pants","Anchor piece for NYE night or Colombo casino (keep clean for evenings).","Owned",1],
-["w2","Black chinos","High-contrast with white, olive/cream & slate-blue tops; ideal for Colombo casino & flights.","Owned",1],
+["w2","Black chinos","High-contrast with white, butter-yellow & slate-blue tops; ideal for Colombo casino & flights.","Owned",1],
 ["w3","Casual chino / linen shorts — Sand (Khaki)","Neutral base that pairs cleanly with every tee and camp-collar shirt.","",1],
 ["w35","Blue-striped seersucker shorts — Cream & Indigo Stripe","Owned pair replacing olive shorts; crisp match with White/Oatmeal tees, Sand overshirt & Denim cap.","Owned",1],
 ["w36","Swim trunks — Olive / Sage-Teal Tropical Print","Owned quick-dry print trunks for all water sessions (Kai pools, Ember & Ice sauna, surf & kayaking).","Owned",1]
 ]},
 {g:"Tops",items:[
-["w5","Relaxed-fit camp-collar shirt — Olive/Cream Topo Print (or Butter Yellow)","Buy 1 more relaxed shirt: dark olive/cream contrasts sharply with NYE White pants & Sand shorts alongside your White Floral shirt.","",1],
+["w5","Relaxed-fit camp-collar shirt — Butter Yellow","Owned butter-yellow camp shirt; pairs cleanly with White pants, Blue Stripe shorts, Brown sandals & Black chinos.","Owned",1],
 ["w33","Short-sleeve camp-collar shirt — White w/ Brown Floral Line Art","Resort piece bought; brown embroidery pairs cleanly with Sand/Stripe shorts, Brown sandals & White/Black pants.","Owned",1],
 ["w6","Smart textured polo — Slate Blue w/ White Geometric Print","Crisp collared fit you bought; sharp contrast with Black chinos (and clean with White cotton pants) for Colombo casino entry.","Owned",1],
 ["w7","Breathable tees / tanks — Oatmeal (Ecru), Olive & White","Dark Olive for Secret Jungle Party; Oatmeal & White neutrals for daytime heat.","",3],
@@ -245,7 +245,7 @@ oatTee:["tee","#ebe3d5","Oatmeal Tee"],
 whiteTee:["tee","#f7f5ef","White Tee"],
 oliveTee:["tee","#556347","Olive Tee"],
 sandOver:["overshirt","#d5bc96","Sand Overshirt"],
-topoCamp:["camp","#4a4337","Olive Topo Shirt",1],
+butterCamp:["camp","#f3e5ab","Butter Shirt"],
 floralCamp:["camp","#faf8f4","White Floral Shirt",2],
 geoPolo:["polo","#5b7396","Slate Geo Polo",1],
 rash:["rash","#1c2430","UV Rash Guard"],
@@ -279,8 +279,7 @@ var tf=top[1],tt=top[0];
 if(tt==="tee")p+='<path d="M45 10 Q55 16 65 10 L82 19 L77 28 L70 24 L70 48 L40 48 L40 24 L33 28 L28 19 Z" fill="'+tf+'" '+S+'/>';
 else if(tt==="camp"){
 p+='<path d="M45 10 L55 21 L65 10 L82 19 L77 28 L70 24 L70 48 L40 48 L40 24 L33 28 L28 19 Z" fill="'+tf+'" '+S+'/>';
-if(top[3]===1)p+='<path d="M33 17 Q37 22 33 26 M42 20 Q49 27 42 36 Q48 41 43 46 M60 22 Q67 27 62 35 Q67 41 61 46 M73 16 Q77 21 74 26" fill="none" stroke="#efeadd" stroke-width="1.2" stroke-linecap="round"/><path d="M45 27 Q51 32 45 40 M64 26 Q60 33 65 41" fill="none" stroke="#7e9a81" stroke-width="1.3" stroke-linecap="round"/>';
-else if(top[3]===2)p+='<path d="M44 18 Q48 14 49 20 Q46 24 44 18 M60 19 Q66 14 67 22 Q62 27 60 19 M43 29 Q47 28 46 33 Q42 34 43 29 M59 34 Q65 31 66 38 Q61 41 59 34 M47 40 Q53 38 52 46 Q46 46 47 40" fill="none" stroke="#7a5442" stroke-width="1.25" stroke-linecap="round"/>';
+if(top[3]===2)p+='<path d="M44 18 Q48 14 49 20 Q46 24 44 18 M60 19 Q66 14 67 22 Q62 27 60 19 M43 29 Q47 28 46 33 Q42 34 43 29 M59 34 Q65 31 66 38 Q61 41 59 34 M47 40 Q53 38 52 46 Q46 46 47 40" fill="none" stroke="#7a5442" stroke-width="1.25" stroke-linecap="round"/>';
 p+='<path d="M45 10 L43 18 L55 21 M65 10 L67 18 L55 21 M55 21 L55 48" fill="none" '+S+'/>'}
 else if(tt==="polo"){
 p+='<path d="M45 10 L55 14 L65 10 L82 19 L77 28 L70 24 L70 48 L40 48 L40 24 L33 28 L28 19 Z" fill="'+tf+'" '+S+'/>';
